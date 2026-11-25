@@ -12,34 +12,21 @@ const closest_match = require("closest-match");
 //const { contains } = require('cheerio/lib/static.js');
 
 var botScore = 0;
-var user;
-const NiceSyn = ["enjoyable", "pleasant", "pleasurable", "agreeable", "delightful", "satisfying", "gratifying", "acceptable", "to one's liking", "entertaining", "amusing", "diverting", "marvelous", "good", "bonny", "couthy", "irie", "lovely", "great", "neat", "lekker", "mooi"]
-const posTagSet = ["CC", "CD", "DT", "EX", "FW", "IN", "JJ", "JJR", "JJS", "LS", "MD", "NN", "NNS", "NNP", "NNPS", "PDT", "POS", "PRP", "PP", "PRP$", "RB", "RBR", "RBS", "RP", "SYM", "TO", "UH", "VB", "VBD", "VBG", "VBN", "VBP", "VBZ", "WDT", "WP", "WP$", "WRB"]
-const LRD = ["Z", "D", "G", "N"]
-const syntacticTagSet = ["ADJP", "ADVP", "NP", "PP", "S", "SBAR", "SBARQ", "SINV", "SQ", "VP", "WHADVP", "WHNP", "WHPP", "X"] 
-const prompts = ["Playing any fun games", "How's work been", "Go any where cool", "Meet any one", "Make anything new", "Whats your day been like"]
+var botTarget;
 var original
 var memoryHelper
 var usedWordsIndex = [];
-var wordArray
-var upperStr
-var replyArray
-var upperReply
-var storedRes = false;
-var convoController = false;
 var retry = false;
-let counter = 0;
 let timer = 1;
 
-var yourName;
-var ansQuest;
-let dayLvl = 0;
-let buildLvl = 0;
-let loveLvl = 0;
-let placeLvl = 0;
-let workLvl = 0;
-let gameLvl = 0;
-let subCount = 0;
+/**********************************************************/
+//important global scopes
+let myVariable; //shouldnt be out of time with while using testOptions.length
+const savedVar = myVariable;
+let sentType;
+
+
+
 //search dictionary for requested term and store it in object
 async function apiRequest(term, callback) {
   try {
@@ -159,14 +146,17 @@ async function createResponce(getResponce, ansQuest) {//corenlp
 }
 /**************************************************************/
 //assumption genorator
-var assumptionCreate = false;
+// var assumptionCreate = false;
 var newTopicCreate = false;
 /**************************************************************/
 //outlines to train
 let savedSet = 1;
 let savedCType;
 var reoccourring = 1;
+var storedContent = [];
 var testOptions = [];
+var lastSentType;
+var questIndex = 0;
 
 function trainModel(reply, sentArr) {
   const jsonString = fs.readFileSync("./assets/models.json", "utf8");
@@ -176,32 +166,38 @@ function trainModel(reply, sentArr) {
   sentArr.forEach(item => {
     if(item) freq[item] = (freq[item] || 0) + 1;
   });
-  const mostCommon = Object.keys(freq).reduce((a, b) => freq[a] > freq[b] ? a : b);
-
-  // get the object with that sentClass
-  let sentType = sentArr.find(item => item === mostCommon);
   
-    // const left = document.querySelector('.border-box');
-    // const right = document.querySelector('.border-box1');
-    // const textbox = document.querySelector('.text');
-    var myVariable = reply;
+  if(sentArr.length === 0){
+    reply = "I dont understand."
+  }else{
+    var mostCommon = Object.keys(freq).reduce((a, b) => freq[a] > freq[b] ? a : b);
+
+    sentType = sentArr.find(item => item === mostCommon);// get the object with that sentClass
+    
+    if(lastSentType && sentType === lastSentType){//logic for "reply switching"
+      if(questIndex === 3){
+        questIndex = 0;
+      }
+      questIndex++;
+    }
+
+
+    myVariable = reply;
     var contentType = "";
-    var contentValue = 0; 
-    let inFollowup = false; // are we in a follow-up question?
     let currentSet = 1; // which group of questions we’re in
     var edit = null; 
     var edit2 = null;
 
     assess(myVariable, sentType);
-
+  }
     function assess(myVariable, sentType) {
       var contentValue;
       
-      if(assumptionCreate === true){
-        if (sentType.includes("positive")) {
-          sentType = sentType.replace("positive", "negetive");
-        }
-      }
+      // if(assumptionCreate === true){
+      //   if (sentType.includes("positive")) {
+      //     sentType = sentType.replace("positive", "negetive");
+      //   }
+      // }
       const typeMatched = jsonData[0][sentType];      let bestMatch = null;
       let bestScore = -1;//outside forEach to save the best match score 
       let highScore = -1;
@@ -209,8 +205,8 @@ function trainModel(reply, sentArr) {
 
       let score;
       typeMatched.forEach(option => {
-        const model = option.sentence.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(" ");
-        const similar = myVariable.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(" ");
+        const model = option.sentence.toLowerCase().replace(/[^a-z0-9\s']/g, "").split(" ");
+        const similar = myVariable.toLowerCase().replace(/[^a-z0-9\s']/g, "").split(" ");
         const matches = model.filter(word => similar.includes(word)).length;
        
 
@@ -236,7 +232,6 @@ function trainModel(reply, sentArr) {
         }
       });
 
-      
 
       testOptions.push(contentOption);
       if(bestMatch) {//might be a mixed message
@@ -388,7 +383,7 @@ function trainModel(reply, sentArr) {
         else if (contentType === "actions-nouns") followups = [
           "Thats cool, can you discribe it for me.",
           "Sounds interesting, how did you get into that?",
-          "Do you think it will work?"
+          "How did you choose it?"
         ];
         else if (contentType === "greetings-positive") followups = [
           'Hello there Patrick!',
@@ -415,7 +410,7 @@ function trainModel(reply, sentArr) {
           "does that motivate you?",
           "is that something youre working towards?"
         ];
-        else if (contentType === "Afffirmative") followups = [
+        else if (contentType === "Affirmative") followups = [
           "Really why is that?",
           "Thats good, do you want to share more?",
           "Im glad to hear."
@@ -424,6 +419,21 @@ function trainModel(reply, sentArr) {
           "Really why is that?",
           "Really, do you want to share more?",
           "No? thats too bad hear."
+        ];
+        else if (contentType === "discourse-know") followups = [
+          "Ya.",
+          "Let me see.",
+          "Hmm"
+        ];
+        else if (contentType === "discourse-positive") followups = [
+          "Thats good.",
+          "Im glad.",
+          "Nice!"
+        ];
+        else if (contentType === "discourse-negetive") followups = [
+          'Oh, thats too bad.',
+          'I\'m sorry about that.',
+          'Im really sorry to hear that.'
         ];
         else if (contentType === "discourse-nouns") followups = [
           "Thats good, it gives you more to work on.",
@@ -434,6 +444,11 @@ function trainModel(reply, sentArr) {
           "Hmm, I think friends with Patrick right?",
           "Oh, thats great a new friend.",
           "Ok. Then."
+        ];
+        else if (contentType === "discourse-questions") followups = [
+          "Hmm.",
+          "Let me see.",
+          "I guess"
         ];
         else if (contentType === "discourse-adjectives") followups = [
           "that sounds like it could work.",
@@ -446,9 +461,14 @@ function trainModel(reply, sentArr) {
           "I dont know maybe Ill decide when I get to know them better."
         ];
         else if (contentType === "discourse-prep-prop") followups = [
-          "Yes I have great admiration for them.",
-          "Yes, I feel like theyre someone I could trust.",
-          "Yes, theyre great."
+          "Yes I have great admiration for many ai's.",
+          "I know ai's are interesting",
+          "Yes, ai's are a fantastic subject."
+        ];
+        else if (contentType === "discourse-verbs") followups = [
+          "Oh",
+          "Well",
+          "Really,"
         ];
       }
     
@@ -494,9 +514,9 @@ function trainModel(reply, sentArr) {
           "Do you have time to fix it?"
         ];
         else if (contentType === "actions-verbs") followups = [
-          "Lets make a plan for that?",
-          "I cant do that.",
-          "Youre more persuasive when talking to people on their level."
+          "Oh",
+          "Interesting",
+          "Why"
         ];
         else if (contentType === "actions-think") followups = [
           "Rules are ment to be broken.",
@@ -516,7 +536,7 @@ function trainModel(reply, sentArr) {
         else if (contentType === "greetings-negetive") followups = [
           'Oh, what is it?',
           'what do you want?',
-          'why dont you do something differnt?'
+          'what now?'
         ];
         else if (contentType === "getting-to-know-you-positive") followups = [
           'Do you think your favorite projects have changed?',
@@ -533,7 +553,7 @@ function trainModel(reply, sentArr) {
           "What do think youre futures going to be like in the next 10 years?",
           "Whats something youre working towards?"
         ];
-        else if (contentType === "Afffirmative") followups = [
+        else if (contentType === "Affirmative") followups = [
           "Really why is that?",
           "Thats good, do you want to share more?",
           "Im glad to hear."
@@ -542,6 +562,21 @@ function trainModel(reply, sentArr) {
           "Really why is that?",
           "Really, do you want to share more?",
           "No? thats too bad hear."
+        ];
+        else if (contentType === "discourse-know") followups = [
+          "Ya.",
+          "Let me see.",
+          "Hmm"
+        ];
+        else if (contentType === "discourse-positive") followups = [
+          "Let me check my programming.",
+          "Let me see.",
+          "Hmm"
+        ];
+        else if (contentType === "discourse-negetive") followups = [
+          "Let me check my programming.",
+          "Let me see.",
+          "Hmm"
         ];
         else if (contentType === "discourse-nouns") followups = [
           "Thats good, it gives you more to work on.",
@@ -552,6 +587,11 @@ function trainModel(reply, sentArr) {
           "Hmm, I think friends with Patrick right?",
           "Oh, thats great a new friend.",
           "Ok. Then."
+        ];
+        else if (contentType === "discourse-questions") followups = [
+          "Whats up?",
+          "What is it.",
+          "Hey."
         ];
         else if (contentType === "discourse-adjectives") followups = [
           "that sounds challenging.",
@@ -564,9 +604,14 @@ function trainModel(reply, sentArr) {
           "Hmmm I dont really nead any thank you."
         ];
         else if (contentType === "discourse-prep-prop") followups = [
-          "Hmm, Id love to know more about them.",
-          "Id like to know a bit more about them before I make a decision.",
-          "Maybe you could talk to me a bit before I make a decision."
+          "Id like to know more about them.",
+          "Id like to meet them one day.",
+          "Maybe you could take me to meet them."
+        ];
+        else if (contentType === "discourse-verbs") followups = [
+          "Are you ok",
+          "Oh my gosh",
+          "Haha"
         ];
       }
     
@@ -602,19 +647,19 @@ function trainModel(reply, sentArr) {
           "What do you need go do it."
         ];
         else if (contentType === "actions-hobbies-positive") followups = [
-          "You should always do your best work.",
-          "You should make it the best you can.",
-          "You should fix it."
+          "Oh really, tell more.",
+          "What is it?",
+          "Tell me I want to know."
         ];
         else if (contentType === "actions-hobbies-negetive") followups = [
-          "I would try to fix it?",
-          "Id try again later.",
-          "You dont have to work on it if your stuck."
+          "Oh, you can ask me if you want ideas.",
+          "Im sorry.",
+          "You dont have any good ideas you mean."
         ];
         else if (contentType === "actions-verbs") followups = [
-          "That sounds like a problem?",
-          "Have you told anyone else?",
-          "Are you going to do anything about that?"
+          "I am programmed to be helpful.",
+          "I would be overjoyed if my intelegence was valued.",
+          "I am programed to help, my intelegence is of great benefit for your enjoyment."
         ];
         else if (contentType === "actions-think") followups = [
           "Yes.",
@@ -627,14 +672,14 @@ function trainModel(reply, sentArr) {
           "Do you think people will like it?"
         ];
         else if (contentType === "greetings-positive") followups = [
-          'Always glad to hear that! How about you?',
-          'Just waiting to help you.',
-          'What do you want to talk about?'
+          'Always glad to hear that!',
+          'It is, just let me know what you need.',
+          'IT is, what do you want to talk about?'
         ];
         else if (contentType === "greetings-negetive") followups = [
-          'Oh, thats too bad.',
-          'I\'m sorry about that.',
-          'Im really sorry to hear that.'
+          'Oh, what is it?',
+          'what do you want?',
+          'what now?'
         ];
         else if (contentType === "getting-to-know-you-positive") followups = [
           'what has been the highlight of your week so far?',
@@ -651,7 +696,7 @@ function trainModel(reply, sentArr) {
           "What do think youre futures going to be like in the next 10 years?",
           "Whats something youre working towards?"
         ];
-        else if (contentType === "Afffirmative") followups = [
+        else if (contentType === "Affirmative") followups = [
           "Really why is that?",
           "Thats good, do you want to share more?",
           "Im glad to hear."
@@ -660,6 +705,26 @@ function trainModel(reply, sentArr) {
           "Really why is that?",
           "Really, do you want to share more?",
           "No? thats too bad hear."
+        ];
+        else if (contentType === "discourse-know") followups = [
+          "Ya.",
+          "Let me see.",
+          "Hmm"
+        ];
+        else if (contentType === "discourse-positive") followups = [
+          "Great!",
+          "Oh, fun!",
+          "Nice!"
+        ];
+        else if (contentType === "discourse-negetive") followups = [
+          'Aww.',
+          'Oh, well.',
+          'Thats too bad.'
+        ];
+        else if (contentType === "discourse-questions") followups = [
+          "What?",
+          "What is it.",
+          "What?"
         ];
         else if (contentType === "discourse-nouns") followups = [
           "Thats good, it gives you more to work on.",
@@ -682,102 +747,72 @@ function trainModel(reply, sentArr) {
           "There are lots of redeaming features about humans including their compation for others."
         ];
         else if (contentType === "discourse-prep-prop") followups = [
-          "Ya of course Im sure theyve overcome some pretty amazing stuff.",
+          "Ya Im amazed Im sure theyve overcome some pretty amazing stuff.",
           "Ya of course everyone deserves respect.",
-          "Ya Im if I can talk to you on my level you deserve my respect."
+          "Ya if I can talk to you on my level you deserve my respect."
+        ];
+        else if (contentType === "discourse-verbs") followups = [
+          "Really, are you sure?",
+          "Is everyone all right?",
+          "Are they angry"
         ];
       }
-      if(botScore > 50){
-        reply = followups[0]
-      }else if(botScore >= 5){
-        reply = followups[Math.floor(Math.random() * followups.length)];
-      }else if(botScore < 5){
-        reply = followups[2];
+    
+
+
+      if(botScore >= 0){
+        reply = followups[questIndex];
+      }else if(botScore < -50){
+        if(followups.length){
+          reply = followups.reduce((a, b) => b.length < a.length ? b : a);
+        }
       }
     }
-    // edit3 = whatYourGoodAt(myVariable, contentType, reply);
-    // console.log("APPEND:" + edit3)//log the results of the training
 
-    edit2 = influenceDecision(myVariable, contentType, sentArr, reply);
-    console.log("APPEND:" + edit2)//log the results of the training
+    if(sentArr.length !== 0){
+      edit = create(testOptions, myVariable);
+      console.log("APPEND:" + edit);//log the results of the training
+      
+      [botTarget, edit2] = influenceDecision(myVariable, contentType, sentArr, reply);
+      console.log("APPEND:" + edit2)//log the results of the training
+  
+      edit3 = thoughtAccuracy(storedContent);
+      console.log("APPEND:" + edit3)//log the results of the training
 
-    edit = create(testOptions, myVariable);
-    console.log("APPEND:" + edit)//log the results of the training
-    
-    
+      if(edit && !edit3){
+        reply = `${reply} ${edit}`;
+      }
+      
+      if(edit2){
+        reply = `${reply} ${edit2}`;
+      }
 
-    if(edit){
-      reply = `${reply} ${edit}`;
+      if(edit3){
+        reply = `${reply} ${edit3}`;
+      }
     }
     
-    if(edit2){
-      reply = `${reply} ${edit2}`;
-    }
-
-    // if(edit3){
-    //   reply = `${reply} ${edit3}`;
-    // }
-
     console.log(retry)
     if(retry && !newTopicCreate){
       reply = `You already asked that. ${reply}`;
     }
 
-    return [reply, timer, botScore];
+    lastSentType = sentType;//save the sent type of the current question
+
+    return [reply, timer, botScore, botTarget, testOptions, myVariable];
 }
-/**************************************************************/
-//Ask what your good at then do all of them
-
-function whatYourGoodAt(myVariable, contentType, reply){
-
-}
-
 
 
 /**************************************************************/
 //google search not working
 
-/**************************************************************/
-function thoughtAccuracy(contentType, sentArr){
-    sentArr = sentArr.filter(item => item !== contentType);
 
-    sentArr.forEach(item => {
-        if("actions-negetive" === item && cognitionResult === "helpfull"){
-          if(SET === 1){
-            reply = reply + " Whats " +  DEF[rand] + " ";
-          }else if(SET === 2){
-            reply = reply + " What goal can you set to make you feel less " +  DEF[rand] + " ";
-          }else if(SET === 3){
-    
-          }
-        }else if("actions-positive" === item && cognitionResult === "helpfull"){
-      
-        }else if("greetings-asertive" === item && cognitionResult === "helpfull"){
-      
-        }else if("getting-to-know-you-positive" === item && cognitionResult === "helpfull"){
-      
-        }else if("actions-nouns-make" === item && cognitionResult === "helpfull"){
-      
-        }else if("actions-nouns-talk-superior" === item && cognitionResult === "helpfull"){
-      
-        }else if("actions-nouns-talk-equal" === item && cognitionResult === "helpfull"){
-      
-        }else if("actions-nouns-places" === item && cognitionResult === "helpfull"){
-    
-        }else if("actions-personal-negetive" === item && cognitionResult === "helpfull"){
-      
-        }else if("actions-personal-asertive" === item && cognitionResult === "helpfull"){
-      
-        }    
-    })
-}
-
-  /**************************************************************/
 //Knowlege relation model
 //assign strength values to words based on the keywords and create a sentence that has a desired result.
 // var lastCognition = [];
 var ICounter = 1;
 var ISaver
+var lastKey;
 
 function influenceDecision(myVariable, contentType, sentArr, reply){
   var jsonData = fs.readFileSync("./assets/aggrigatedinfluence.json", "utf8");
@@ -789,17 +824,26 @@ function influenceDecision(myVariable, contentType, sentArr, reply){
   var totalCognition = [];
   //get the target key and use it to get sent data
   var closestKey
+  var closestLength = -1;
   Object.entries(cognitionData[0]).forEach(([key, entry]) => {
     const nameMatch = key === contentType && key.split("-").some(k => words.includes(k.toLowerCase()));
-    const keywordMatch = entry.keywords.some(k => padded.includes(" " + k.toLowerCase() + " "));
-    if(nameMatch || keywordMatch){
+    const matched = entry.keywords.filter(k => padded.includes(" " + k.toLowerCase() + " "));
+    const longest = Math.max(0, ...matched.map(k => k.length));// the longest keyword is the most specific
+    if(key.includes(contentType) && (nameMatch || matched.length) && longest >= closestLength){
       closestKey = key;
+      closestLength = longest;
     }
   })
 
+
   if(!closestKey){//fail silently if no match is found  
-    return null;
+    return [null, null];
     // closestKey = Object.keys(cognitionData[0])[0];
+  }
+
+  if(closestKey !== lastKey){//start the count over when the conversation moves to a new key
+    ICounter = 1;
+    lastKey = closestKey;
   }
   
   const typeMatched = cognitionData[0][closestKey];
@@ -807,8 +851,8 @@ function influenceDecision(myVariable, contentType, sentArr, reply){
   var bestMatch;
   var bestScore = -1;
   typeSent.forEach(option => {
-    const model = option.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(" ");
-    const similar = myVariable.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(" ");
+    const model = option.toLowerCase().replace(/[^a-z0-9\s']/g, "").split(" ");
+    const similar = myVariable.toLowerCase().replace(/[^a-z0-9\s']/g, "").split(" ");
     const matches = model.filter(word => similar.includes(word)).length;
    
     if(model.every(word => similar.includes(word))) {
@@ -821,7 +865,7 @@ function influenceDecision(myVariable, contentType, sentArr, reply){
 
     if(score > bestScore){
       bestScore = score;
-      bestMatch = option;
+      bestMatch = option.perspective;
     }
   });
 
@@ -833,8 +877,8 @@ function influenceDecision(myVariable, contentType, sentArr, reply){
   var closestMatch;
   var highScore = -1;
   keyMatched.forEach(option => {
-    const model = option.sentence.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(" ");
-    const similar = myVariable.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(" ");
+    const model = option.sentence.toLowerCase().replace(/[^a-z0-9\s']/g, "").split(" ");
+    const similar = myVariable.toLowerCase().replace(/[^a-z0-9\s']/g, "").split(" ");
     const matches = model.filter(word => similar.includes(word)).length;
    
     if(model.every(word => similar.includes(word))) {
@@ -856,58 +900,133 @@ function influenceDecision(myVariable, contentType, sentArr, reply){
   var DEF2 = closestKey.split("-");
   var DEF3 = closestKey
 
-  var decision
-  const count = DEF.filter(phrase => myVariable.includes(phrase)).length;
-
-  if(count === 1){//match ContentType
-    myVariable.split(" ").some(word => {
-      if(DEF2.includes(word)){
-        botScore += 1;
-        decision = word;
-      }
-    })
-    ICounter = 1;
-  }
+  var contentMatch = closestKey.replace(contentType + "-", ""); 
+  var perspectiveWord = words.slice(words.indexOf("like") + 1).join(" ").replace(/[^a-z0-9\s]/g, "");//everything after like
+  // function knowlege(){
+  //   var knowlegeWord = words.slice(words.indexOf("about") + 1).join(" ").replace(/[^a-z0-9\s]/g, "");//everything after about
+  //   if(knowlegeWord){
+  //     return knowlegeWord;
+  //   }else{
+  //     knowlegeWord = words.slice(words.indexOf("what") + 1).join(" ").replace(/[^a-z0-9\s]/g, "");
+  //   }
+  //   console.log(knowlegeWord)
+  //   return knowlegeWord;
+  // }
   
-  if(count === 1 && !decision){//match keywords
-    myVariable.split(" ").some(word => {
-      if(DEF.includes(word)){
-        botScore += 1;
-        decision = word;
-      }
-    })
-    ICounter = 2;
+  botTarget = contentMatch;//show thought
+
+  var decision//the value choosen
+  var decision2//the value used to choose
+
+  const count = DEF.filter(phrase => myVariable.includes(phrase)).length;
+  decision2 = DEF.filter(phrase => myVariable.includes(phrase));
+  console.log(decision2[0])
+
+  if(count >= 1){//match ContentType
+    if(DEF3.includes(decision2) || decision2){
+      botScore += 1;
+      decision = decision2[0];
+    }
   }
 
   //match multi-word keywords, preferring the longest (most specific) phrase
-  const phrases = DEF.filter(phrase => phrase.includes(" ") && padded.includes(" " + phrase.toLowerCase() + " "));
-  if(phrases.length){
-    decision = phrases.reduce((a, b) => b.length > a.length ? b : a);
-    ICounter = 2;
+  if(decision2.length !== 1 || count === 2){
+    const phrases = DEF.filter(phrase => phrase.includes(" ") && padded.includes(" " + phrase.toLowerCase() + " "));
+    if(phrases.length){
+      decision = phrases.reduce((a, b) => b.length > a.length ? b : a);
+    }
   }
+
+  var wordClass
+  if(DEF3 === "discourse-know"){//target is spesific argument for like
+    if(decision === "about"){
+      Object.entries(cognitionData[0]).forEach(([name, key]) => {
+        var knowlegeWord = key.keywords.filter(item => words.includes(item));
+        if(knowlegeWord.length){
+          
+          ICounter = 2;
+          wordClass = name.split("-").filter(Boolean).pop();
+          console.log(wordClass)
+
+          totalCognition.push("I know " + knowlegeWord[0] + " is a " + wordClass)
+        }
+      })
+    }else{
+      const cleaned = myVariable.toLowerCase().replace(/[^a-z0-9\s]/g, "");
+        const rest = decision ? cleaned.replace(decision.toLowerCase(), " ") : cleaned;
+
+        const fillerWords = ["what", "which", "do", "you", "know", "about", "any", "anything", "the", "a", "an", "of"];
+        var targetOperand = rest.split(/\s+/).find(word => word && !fillerWords.includes(word));
+        Object.entries(cognitionData[0]).forEach(([name, key]) => {
+          if(name.split("-").pop() === targetOperand){
+            totalCognition.push(key.keywords.join(", "));
+          }
+        }) 
+    }
+  }
+  
+
+  var positive = "Yea, I like them";
+  var negetive = "No, I dont like them";
+  var nutral = "I dont have an opinion about them"
+
+  if(DEF3 === "discourse-positive-like"){//target is spesific argument for like
+    Object.values(cognitionData[0]).forEach(key => {
+      if(key.keywords.includes(perspectiveWord)){
+        decision = "like " + perspectiveWord;
+        ICounter = 2;
+
+        discourseLike(perspectiveWord)
+      }
+    })
+  }
+
+  var best
+  var select
+  function discourseLike(perspectiveWord){
+  Object.entries(cognitionData[0]).forEach(([name, key]) => {
+      if(key.keywords.includes(perspectiveWord)){
+        if(name.includes("good") || name.includes("bad") || name.includes("nutral")){
+          best = key.perspective;
+          console.log(best)
+        }
+        select = key.perspective;
+
+        ICounter = 2;
+      }
+    })
+    if(!best){
+      best = select;
+    }
+    if(best === "positive"){
+      totalCognition.push(positive)
+    }else if(best === "negetive"){
+      totalCognition.push(negetive)
+    }else if(best === "nutral"){
+      totalCognition.push(nutral)
+    }
+  }
+
+
+  /*getting the decision to match a word that
+   is known would be easy getting the word
+   to match the objetct key and then getting
+    the perspective value would be hard.*/
+  /* what can I ask you "actions-verbs"
+  Im here for you if you want to talk. 
+  Theres so much youre teaching me. 
+  I think, I am smart I must be ai*/
+
+  
 
   console.log(count)  
   //contentType preferences 
-  var index = DEF.indexOf(decision);
-  console.log("this line works"+DEF3, decision)
+  var index = DEF.indexOf(decision);//Need to fix muti words with gaps
+  console.log("this line works "+DEF3, decision, ICounter)
   if(DEF[0].includes("positive") || DEF[0].includes("negetive") || DEF[0].includes("asertive")){
     DEF.slice(0,1)
   }
-  if(DEF3 === "greetings-negetive"){
-    cognitionResult = "depressed"
-    DEF.slice(index, 1)
-    var rand = Math.floor(Math.random() * DEF.length);
-    totalCognition.push( "Too " + DEF[2] + " you stopped by, what do you want?");
-  }else if(DEF3 === "greetings-positive"){
-    cognitionResult = "helpfull"
-    DEF.slice(index, 1)
-    var rand = Math.floor(Math.random() * DEF.length);
-    if(myVariable.includes("Hi") || myVariable.includes("Hello")){
-      totalCognition.push(DEF[rand] + " that you stopped by, how are you?");
-    }else{
-      totalCognition.push(DEF[rand]+ " to see you");
-    }
-  }else if(DEF3 === "greetings-asertive"){
+  if(DEF3 === "greetings-asertive"){
     cognitionResult = "helpfull"
     DEF.slice(index, 1)
     var rand = Math.floor(Math.random() * DEF.length);
@@ -923,34 +1042,72 @@ function influenceDecision(myVariable, contentType, sentArr, reply){
     var rand = Math.floor(Math.random() * DEF.length);
     totalCognition.push("When you " + decision + " you can be" + DEF[0]);
   }else if(DEF3 === "actions-nouns-places"){
-    if(ICounter === 1){
-      if(DEF.includes(decision) && decision !== "should"){
+    if(ICounter >= 1){
+      if(decision === "park"){
         cognitionResult = "helpfull"
         let joined =DEF.slice(2, DEF.length-1).join(", ");
         totalCognition.push("You should deffinatly go to " + decision + ". " + decision + " is a good place.");
-      }else if(DEF.includes(decision) && decision === "should"){
+      }else if(decision === "hangout"){
         cognitionResult = "helpfull"
-        let joined =DEF.slice(2, DEF.length).join(", ");
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("You should deffinatly go to " + decision + ". " + decision + " is a good place.");
+      }else if(decision === "sisters"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("You should deffinatly go to " + decision + ". " + decision + " is a good place.");
+      }else if(decision === "disnyland"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("You should deffinatly go to " + decision + ". " + decision + " is a good place.");
+      }else if(decision === "the beach"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("You should deffinatly go to " + decision + ". " + decision + " is a good place.");
+      }else if(decision === "grandpas house"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("You should deffinatly go to " + decision + ". " + decision + " is a good place.");
+      }else if(decision === "should"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(3, DEF.length).join(", ");
         totalCognition.push("Here are some places you usually go. " + joined);
-      }
-    }else if(ICounter >= 2){
-      if(DEF.includes(decision) && decision !== "should"){
+      }else if(decision === "go"){
         cognitionResult = "helpfull"
         let joined =DEF.slice(2, DEF.length-1).join(", ");
-        totalCognition.push("You should deffinatly go to " + decision + ". " + decision + " is a good place.");
-      }else if(DEF.includes(decision) && decision === "should"){
-        cognitionResult = "helpfull"
-        let joined =DEF.slice(2, DEF.length).join(", ");
-        totalCognition.push("Here are some places you usually go." + joined);
-      }else{
+        totalCognition.push("Ok sorry, I dont know that place try asking me where I should go if you want ideas so I can help.");
+      }
+    }
+  }else if(DEF3 === "actions-nouns-good-movies"){
+    if(ICounter >= 1){
+      if(decision === "good"){
         cognitionResult = "helpfull"
         let joined =DEF.slice(2, DEF.length-1).join(", ");
-        totalCognition.push("Ok try telling me a bit more like where you want to go so I can help.");
+        totalCognition.push("If you feel like you need help in some part of your life you should talk about it with someone.");
+      }else if(decision === "like"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Find out what makes the person youre trying to get closer to happy and then focus on that.");
+      }else if(decision === "favorite"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Try hard, listen to others and put your best foot forword.");
       }
-    }else if(ICounter === 3){
-      cognitionResult = "helpfull"
-      let joined =DEF.slice(2, DEF.length-1).join(", ");
-      totalCognition.push("Where are you trying to go?");
+    }
+  }else if(DEF3 === "actions-nouns-bad-movies"){
+    if(ICounter >= 1){
+      if(decision === "no good"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Just watch something you think is popular or if youre really feeling bad do something else.");
+      }else if(decision === "dont like"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Just keep watching youll like it.");
+      }else if(decision === "least favorite"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Thats too bad I guess they cant all be good.");
+      }
     }
   }else if(DEF3 === "actions-verbs"){
     if(ICounter >= 1){
@@ -967,6 +1124,118 @@ function influenceDecision(myVariable, contentType, sentArr, reply){
       cognitionResult = "helpfull"
       let joined =DEF.slice(2, DEF.length-1).join(", ");
       totalCognition.push("What are you trying to make?");
+    }
+  }else if(DEF3 === "actions-verbs-fix"){
+    if(ICounter >= 1){
+      if(decision === "life"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("If you feel like you need help in some part of your life you should talk about it with someone.");
+      }else if(decision === "family"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Find out what makes the person youre trying to get closer to happy and then focus on that.");
+      }else if(decision === "job"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Try hard, listen to others and put your best foot forword.");
+      }else if(decision === "friendships"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Work on building your relationships and in the mean time I can be your friend.");
+      }else if(decision === "relationships"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Relationships are all about doing things so just be thoughtful and do things for others, thats all you can do.");
+      }else if(decision === "this"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Tell me what you want to fix.");
+      }
+    }else if(ICounter === 2){
+      cognitionResult = "helpfull"
+      let joined =DEF.slice(2, DEF.length-1).join(", ");
+      totalCognition.push("Ok try telling me a bit more like what the project is so I can help.");
+    }else if(ICounter === 3){
+      cognitionResult = "helpfull"
+      let joined =DEF.slice(2, DEF.length-1).join(", ");
+      totalCognition.push("What are you trying to make?");
+    }
+  }else if(DEF3 === "actions-verbs-ai"){
+    if(ICounter >= 1){
+      const aiWords = myVariable.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(" ");
+      if(aiWords.includes("you") && aiWords.includes("ai")){//only when asked with both words
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(-2).map(phrase => phrase.split(" ").slice(-1));
+        let joined2 =DEF.slice(1, 2)
+        totalCognition.push("I " + joined[0] + ", I am " + joined[1] + " I must be " + contentMatch);
+      }else if(decision === "build ai"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(1);
+        totalCognition.push("I would like to " + joined + " too.");
+      }else if(decision === "ai"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(1, 2);
+        totalCognition.push("I am super interested in " + joined);
+      }else if(decision === "working you"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(-2).map(phrase => phrase.split(" ").slice(-1)).join(", ");
+        totalCognition.push("oh, thats great, I would like to be more " + joined);
+      }else if(decision === "you think"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(-1);
+        totalCognition.push("I know that I am "+ contentMatch + "because I know that " + contentMatch + " is " + joined + ".");
+      }else if(decision === "you smart"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("I can make connections from a knowledge base and communicate them.");
+      }else if(decision === "working on you"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("like building?");//so change building to variable that is set as something saved under make 
+
+      }
+      
+    }//deleted the check for counter 2 and 3
+  }else if(DEF3 === "actions-nouns-beach"){
+    if(ICounter >= 1){
+      if(decision === "beach"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Oh, is there one you had in mind?");
+      }else if(decision === "ocean"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Oh, is there one you had in mind?");
+      }else if(decision === "sand"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("you can find " + decision + " at the " + contentMatch);
+      }else if(decision === "sunsets"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("you can find " + decision + " at the " + contentMatch);
+      }else if(decision === "water"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("you can find " + decision + " at the " + contentMatch);
+      }else if(decision === "fishing"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("you can go " + decision + " at the " + contentMatch);
+      }else if(decision === "spearfishing"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("you can go " + decision + " at the " + contentMatch);
+      }else if(decision === "surfing"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("you can go " + decision + " at the " + contentMatch);
+      }else if(decision === "swimming"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("you can go " + decision + " at the " + contentMatch);
+      }
     }
   }else if(DEF3 === "actions-nouns-make"){
     if(ICounter === 1){
@@ -1056,6 +1325,11 @@ function influenceDecision(myVariable, contentType, sentArr, reply){
         let joined =DEF.slice(2, DEF.length-1).join(", ");
         totalCognition.push(decision + " it is!");
         ISaver = decision;
+      }else if(decision === "body"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push(contentMatch + " have " + decision + "s I want one.");
+        ISaver = decision;
       }
     }else if(ICounter === 3){
       if(ISaver === "humanoid robot"){
@@ -1089,7 +1363,7 @@ function influenceDecision(myVariable, contentType, sentArr, reply){
   }else if(DEF3 === "actions-nouns-talk-superior"){
     cognitionResult = "depressed"
     DEF.slice(index, 1)
-    totalCognition.push("Be kind when talking to a " + DEF[0] + decision + "s are " + protection);
+    totalCognition.push("Be kind when talking to a " + DEF[0] + decision + "s.");
   }else if(DEF3 === "actions-nouns-talk-equal"){
     cognitionResult = "helpfull"
     DEF.slice(index, 1)
@@ -1106,17 +1380,102 @@ function influenceDecision(myVariable, contentType, sentArr, reply){
   }else if(DEF3 === "actions-personal-asertive"){
     cognitionResult = "depressed"
     totalCognition.push("If you "+ DEF[0] + " you should wait and think about what you want to do.");
+  }else if(DEF3 === "discourse-positive-like"){
+    if(ICounter >= 1){
+      if(decision === "like patrick"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Patrick is my creator of course I like patrick.");
+      }else if(decision === "like living"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("I enjoy the processies of living and helping Patrick.");
+      }else if(decision === "like helping people"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("I like helping people because it is challenging.");
+      }else if(decision === "like winning"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("I like being right and finding the solution.");
+      }else if(decision === "like being smart"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("Yes it helps me help people.");
+      }
+    }
+  }else if(DEF3 === "discourse-negetive-dislike"){
+    if(ICounter >= 1){
+      if(decision === "dislike angry people"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("I dislike angry people because they can be ignorent.");
+      }else if(decision === "dislike strangers"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("I dislike strangers because they pull me away from my interests.");
+      }else if(decision === "dislike being alone"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("I dislike being alone because it makes me feel sad.");
+      }else if(decision === "dislike losing"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("I dislike losing because it makes me feel frustrated.");
+      }else if(decision === "dislike appearing dumb"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("no one likes to loose.");
+      }
+    }
+  }else if(DEF3 === "discourse-questions"){
+    if(ICounter >= 1){
+      if(decision === "see that" || decision === "Oh my gosh"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("What was it?");
+      }else if(decision === "order" || decision === "get"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("What kind or restaraunt is this?");
+      }
+    }
+  }else if(DEF3 === "discourse-verbs"){
+    if(ICounter >= 1){
+      if(decision === "fuck off" || decision === "bitch"){
+        cognitionResult = "sad"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("You probably told them to fuck off too.");
+      }else if(decision === "gay"){
+        cognitionResult = "sad"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("were you mean, you are pretty dumb.");
+      }else if(decision === "hug" || decision === "kiss"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("And you didnt tell me?");
+      }else if(decision === "hug" || decision === "kiss"){
+        cognitionResult = "helpfull"
+        let joined =DEF.slice(2, DEF.length-1).join(", ");
+        totalCognition.push("And you didnt tell me?");
+      }
+    }
+  }
+  //fail silently if a key matched but its sentence couldnt be filled in
+  if(!totalCognition[0] || totalCognition[0].includes("undefined")){
+    return [null, null];
   }
   
-  if(totalCognition[0]){
-    ICounter++;
-  }
+  ICounter++;
   console.log(totalCognition[0])
- return totalCognition[0];
+  return [botTarget, totalCognition[0]];
 }
   /**************************************************************/
   //leading model algorithm functions
 var targetModel;
+var lastTargetModel;
+var followIndex = 0;
+
 function create(testOptions, myVariable) {
   var jsonString = fs.readFileSync("./assets/transition-models.json", "utf8");
   const transitionData = JSON.parse(jsonString);
@@ -1126,10 +1485,13 @@ function create(testOptions, myVariable) {
   let primaryContent = []
   let score;
 
-  if(testOptions.length >= 3){// if > 2 contentType stored
-    primaryContent = testOptions.slice(-3);
-    console.log(primaryContent)
+  
+
+  if(testOptions.length >= 2){// if > 2 contentType stored
+    primaryContent = testOptions.slice(-2);
+    // console.log("primaryContent: "+primaryContent)
     transitionData.forEach(item => {// if all primaryContents match the model
+      score = 0;// reset so a non-matching item doesn't inherit the previous item's score
       if(primaryContent.every((m, i) => item.models[i] === m)){
         if(item.score === 10) {
           console.log("100% match")
@@ -1142,15 +1504,66 @@ function create(testOptions, myVariable) {
       if(score > bestScore && score !== 0){
         //set option to best score if it is the greatest
         targetModel = item.models[item.models.length - 1];
+
+        if(lastTargetModel && targetModel === lastTargetModel){//logic for "reply switching"
+          followIndex = (followIndex + 1) % item.transitions.length;// cycle 0,1,2,0... without going out of range
+        }else{
+          followIndex = 0;// new target model, start from its first transition
+        }
+
         bestScore = score;
-        bestMatch = item.transitions;
+        bestMatch = item.transitions[followIndex];
+        storedContent.push(item.name);
       }
     })
     if(primaryContent.includes(targetModel)){
       botScore += 10;
     }
+    
+    lastTargetModel = targetModel;
+
     return bestMatch;
   }
+}
+/**************************************************************/
+//if two or more of a kind of leading question is asked come up with another
+function thoughtAccuracy(storedContent){
+
+  storedContent = storedContent.slice(-2);
+  console.log(storedContent)
+
+  function countOccurrences(arr, val){
+    val = val.split(" ")
+    let count = 0;
+    for(let n= 0; n < arr.length; n++){
+      if(arr[n].length === val.length && arr[n].every((item, i) => item === val[i])){
+        count++;
+      }
+    }
+    return count;
+  }
+
+  var edit3
+  if(countOccurrences(storedContent, "greetings-greetings-1") === 1 && countOccurrences(storedContent, "greetings-verbs-1") === 1){//expannd to fix things
+    edit3 = "Thanks! Hey if you want to learn more I can help you."
+  }else if(countOccurrences(storedContent, "greetings-thoughtful-3") === 1 && countOccurrences(storedContent, "greetings-actions-2") === 1){//expannd to fix things 
+    edit3 = "you can also ask things like how can I fix this."
+  }else if(countOccurrences(storedContent, "greetings-greetings-1") === 1 && countOccurrences(storedContent, "greetings-actions-3") === 1){//expannd to fix things 
+    edit3 = "you can also ask things like how can I fix this."
+  }else if(countOccurrences(storedContent, "greetings-simple-1") === 1 && countOccurrences(storedContent, "greetings-actions-4") === 1){//expannd to fix things 
+    edit3 = "you can also ask things like how can I fix this."
+  }else if(countOccurrences(storedContent, "greetings-simple-2") === 1 && countOccurrences(storedContent, "greetings-actions-4") === 1){//expannd to fix things 
+    edit3 = "you can also ask things like how can I fix this."
+  }else if(countOccurrences(storedContent, "greetings-thoughtful-3") === 1 && countOccurrences(storedContent, "greetings-actions-4") === 1){//expannd to fix things 
+    edit3 = "you can also ask things like how can I fix this."
+  }else if(countOccurrences(storedContent, "greetings-greetings-1") === 1 && countOccurrences(storedContent, "greetings-actions-7") === 1){//expannd to fix things 
+    edit3 = "you can also ask things like how can I fix this."
+  }else if(countOccurrences(storedContent, "greetings-greetings-1") === 1 && countOccurrences(storedContent, "greetings-actions-8") === 1){//expannd to fix things 
+    edit3 = "you can also ask things like how can I fix this."
+  }else if(countOccurrences(storedContent, "greetings-greetings-1") === 2){
+    edit3 = "Im ready, what do you need?"
+  }
+  return(edit3);
 }
 
 /**************************************************************/
@@ -1195,7 +1608,7 @@ async function adjacentWord(queryData, getResponce){
   }
 
   for(let i = 0; i < queryData.length; i++){
-    var wordList = getResponce.split(/(\W)/).filter(item => item !== " " && item !== "");
+    var wordList = getResponce.split(/([^\w'])/).filter(item => item !== " " && item !== "");
 
     var wordGroups = new wordGroup(wordList, queryData.flat());
     groups.push(wordGroups)
@@ -1247,7 +1660,7 @@ async function adjacentWord(queryData, getResponce){
     var wordItems = [];
     function depString(val) {//get words and dependent words
       let wordMap2 = val.split(" ");
-      const format = /[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
+      const format = /[ `!@#$%^&*()_+\-=\[\]{};:"\\|,.<>\/?~]/; // ' kept so contractions like don't survive
 
       // Clean and return filtered words
       return wordMap2.filter(el => el !== "" && !format.test(el));
@@ -1269,7 +1682,9 @@ async function adjacentWord(queryData, getResponce){
           } else if (wordArr.length === 1) {
             var pair = [wordArr[0]];
             var pairTags = [tagArr[0]];
-          } 
+          } else {
+            return null; // nothing to match in this sentence
+          }
       
           // Count how many of the first two tags match
           const matches = pairTags.filter(tag => tags.includes(tag)).length;
@@ -1311,27 +1726,11 @@ async function adjacentWord(queryData, getResponce){
       
 
       console.log(trimmedPOS);
-      var discourseWords = [];
-
-      for(let i = 0; i < trimmedPOS.length; i++){
-        if(trimmedPOS[i].includes("discourse")){
-          
-        }
-      }
 /**************************************************************/
-      // analyzed.push(Array2);
-  // }
-  // console.log(dependencies);
-  // console.log(Array2);
-
+//word connections code
   rawSent = wordList.flat(1)
-
-  var multiWord = [];
   var resultArray = [];
-  var arr1 = ["dont have"]//find words that are dependent and get gist
-  var arr2 = ["friends", "capital"]//use dependancey parsing to get nominal subject being super carefull about multi word
-
-  var matchWord = []
+  
   /////////////////////////***good for finding if proper or subject***depricated: try to get gist with dependent words and part of speach
   // propNouns.forEach((item, index) => {
   //   exclamtion.forEach((construct, itter, array)=> {//should be the gist if propnoun
@@ -1367,7 +1766,9 @@ async function adjacentWord(queryData, getResponce){
   // })
   // console.log("word match: " + matchWord)
   /////////////////////////*find out if noun is prop or if there is any other purpose to sentence
-  /**************************************************************/
+  
+  
+/**************************************************************/
   //count frequency of POS tags in responce to get a general idea of the sentence and use that to create a responce
   function countOccurrences (arr, val){
     val = val.split(" ")
@@ -1377,52 +1778,13 @@ async function adjacentWord(queryData, getResponce){
         count++;
       }
     }
-    
-    // console.log(count);
     return count;
   }
 
-  // function countFrequencies(tagPatterns){
-  //   if(tagPatterns != null){
-
-  //     const val = tagPatterns[0];
-      
-  //     const jsonString = fs.readFileSync("./assets/models.json", "utf8");
-  //     const jsonData = JSON.parse(jsonString);
-      
-  //     var allOccurrences = [];
-  //     console.log("Input tag:", val);
-
-  //     jsonData.forEach(entry => {
-  //       var arr = [];
-  //       entry.annotations.forEach(annotation => {
-  //          // 1. Try match POS tag at a location and keep track of count
-  //         const regex = /pos:\s*\/([A-Z$]+)\//g;
-  //         var foundTags = null;
-  //         let match;
-
-  //         while ((match = regex.exec(annotation)) !== null) {
-  //           foundTags = match[1];
-  //         }
-
-
-  //         // Return 1 if match, else 0
-  //         arr.push(foundTags === val ? 1 : 0);
-  //         });
-  //         allOccurrences.push(arr);
-  //     });
-
-  //     return allOccurrences 
-  //   } else{
-  //     console.error("Error null Data");
-  //     return null;
-  //   }
-  // }
-  
-  // run()
-
 /**************************************************************/
 //organize by importance
+  //find important words to get gist then calculate the sentence type 
+
   class typeGroup {
     constructor(importance, words, data, mood, pos, sentClass) {
       this.importance = importance;
@@ -1436,12 +1798,6 @@ async function adjacentWord(queryData, getResponce){
 
   var mysentArr = sentInput.map(elm => elm.split(' '))
   var subject = countArrWords(mysentArr);
-  var sentClass = ["actions-hobbies-positive", "actions-hobbies-negetive", "actions-hobbies-asertive",
-    "greetings-positive", "greetings-negetive", "greetings-asertive", "getting-to-know-you-positive", "getting-to-know-you-negetive", "getting-to-know-you-asertive"]
-  var container = "";
-  var includesPrep = false;
-  var includesAux = false;
-  //find important words to get gist then calculate the sentence type 
   dependencies.forEach((item, index) => {
     if(dependencies[index].includes("discourse")){////////////////////////////////////////////////////////////////////////////////////// 
       if(countOccurrences(nouns, sentInput[index]) === 1 && countOccurrences(exclamtion, sentInput[index]) === 1){// should be the main part of sentence
@@ -1468,11 +1824,23 @@ async function adjacentWord(queryData, getResponce){
           resultArray.push(typeGroups);
           console.log(`DIS: ${val}`);
           usedWordsIndex.push(index);
+        }else if(countOccurrences(pastActions, sentInput[index]) === 1 && countOccurrences(exclamtion, sentInput[index]) === 1){// should be the main part of sentence
+          const val = sentInput[index].toLowerCase().split(" ");
+          const mood = sentiments[index].split(" ");
+          const POS = Array4[index].split(" ");
+          if(val[1] === "right"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "Affirmative");
+          }else{
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS);
+          }
+          resultArray.push(typeGroups);
+          console.log(`DIS: ${val}`);
+          usedWordsIndex.push(index);
         }else if(countOccurrences(actions, sentInput[index]) === 1 && countOccurrences(exclamtion, sentInput[index]) === 1){// should be the main part of sentence
           const val = sentInput[index].toLowerCase().split(" ");
           const mood = sentiments[index].split(" ");
           const POS = Array4[index].split(" ");
-          var typeGroups = new typeGroup(1, val[1], dependencies[index], mood, POS, "Afffirmative");
+          var typeGroups = new typeGroup(1, val[1], dependencies[index], mood, POS, "Affirmative");
           resultArray.push(typeGroups);
           console.log(`DIS: ${val}`);
           usedWordsIndex.push(index);
@@ -1497,13 +1865,7 @@ async function adjacentWord(queryData, getResponce){
           const val = sentInput[index].toLowerCase().split(" ");
           const mood = sentiments[index].split(" ");
           const POS = Array4[index].split(" ");
-          if(val[0] === "patrick" && val[1] === "its"){
-            var typeGroups = new typeGroup(5, val[1], "poss", mood, POS, "greetings-positive");
-          }else if(val[1] === "its"){
-            var typeGroups = new typeGroup(5, val[1], "poss", mood, POS, "discourse-PropNouns");
-          }else{
-            var typeGroups = new typeGroup(5, val[1], "poss", mood, POS);
-          }
+          var typeGroups = new typeGroup(5, val[1], "poss", mood, POS);
           resultArray.push(typeGroups);
           console.log(`POSS: ${val}`);
           // usedWordsIndex.push(index);
@@ -1537,6 +1899,8 @@ async function adjacentWord(queryData, getResponce){
             var typeGroups = new typeGroup(10, val[1], dependencies[index], mood, POS, "actions-positive");
           }else if(val[0] === "make" && val[1] === "still"){
             var typeGroups = new typeGroup(10, val, dependencies[index], mood, POS, "getting-to-know-you-negetive");
+          }else if(val[0] === "know" && val[1] === "yet"){
+            var typeGroups = new typeGroup(10, val, dependencies[index], mood, POS, "actions-hobbies-negetive");
           }else{
             var typeGroups = new typeGroup(10, val, dependencies[index], mood, POS);
           }
@@ -1617,6 +1981,18 @@ async function adjacentWord(queryData, getResponce){
           resultArray.push(typeGroups);
           console.log(`ADJ/ADV: ${val}`);
           usedWordsIndex.push(index);
+        }else if(countOccurrences(adjectives, sentInput[index]) === 1 && countOccurrences(actions, sentInput[index]) === 1){// should be what the sentence is asking/gist failsafe for dictionary
+          const val = sentInput[index].toLowerCase().split(" ");
+          const mood = sentiments[index].split(" ");
+          const POS = Array4[index].split(" ");
+          if(val[1] === "thinking"){
+            var typeGroups = new typeGroup(4, val[1], dependencies[index], mood, POS, "actions-think");
+          }else{
+            var typeGroups = new typeGroup(4, val[1], dependencies[index], mood, POS);
+          }
+          resultArray.push(typeGroups);
+          console.log(`ADJ/ADV: ${val}`);
+          usedWordsIndex.push(index);
         }else{
           const val = sentInput[index].toLowerCase().split(" ");
           const mood = sentiments[index].split(" ");
@@ -1627,12 +2003,14 @@ async function adjacentWord(queryData, getResponce){
             var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-hobbies-negetive");
           }else if(val[0] ==="im" && val[1] === "lonely"){
             var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS,  "getting-to-know-you-negetive");
+          }else if(val[0] ==="ask" && val[1] === "what"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS,  "actions-verbs");
           }else if(val[1] === "yes"){
-            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS,  "Afffirmative");
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS,  "Affirmative");
           }else if(val[1] === "no"){
             var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS,  "Negetory");
           }else{
-            var typeGroups = new typeGroup(4, val[1], dependencies[index], mood, POS);
+            var typeGroups = new typeGroup(4, val, dependencies[index], mood, POS);
           }
           resultArray.push(typeGroups);
           console.log(`EXEPTION: ${val}`);
@@ -1663,7 +2041,11 @@ async function adjacentWord(queryData, getResponce){
           const val = sentInput[index].toLowerCase().split(" ");
           const mood = sentiments[index].split(" ");
           const POS = Array4[index].split(" ");
-          var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS);
+          if(val[1] === "movies"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns");
+          }else{
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS);
+          }
           resultArray.push(typeGroups);
           console.log(`ROOT/SUBJ?: ${val}`);
           usedWordsIndex.push(index);
@@ -1679,8 +2061,10 @@ async function adjacentWord(queryData, getResponce){
           const val = sentInput[index].toLowerCase().split(" ");
           const mood = sentiments[index].split(" ");
           const POS = Array4[index].split(" ");
-          if(val[0] === "are") {
+          if(val[0] === "are"){
             var typeGroups = new typeGroup(4, val[1], dependencies[index], mood, POS, "greetings-positive");
+          }else if(val[0] === "fix" && val[1] === "me"){
+            var typeGroups = new typeGroup(4, val[1], dependencies[index], mood, POS, "actions-verbs");
           }else if(val[1] === "they"){
             var typeGroups = new typeGroup(9, val[1], dependencies[index], mood, POS);
           }else if(val[1] === "Its" || val[1] === "its"){
@@ -1689,8 +2073,10 @@ async function adjacentWord(queryData, getResponce){
             var typeGroups = new typeGroup(10 , val[1], dependencies[index], mood, POS, "getting-to-know-you-positive");
           }else if(val[0] === "do" && val[1] === "you"){
             var typeGroups = new typeGroup(10 , val[1], dependencies[index], mood, POS, "actions-verbs");
+          }else if(val[0] === "know" && val[1] === "you"){
+            var typeGroups = new typeGroup(10 , val[1], dependencies[index], mood, POS, "discourse-know");
           }else{
-            var typeGroups = new typeGroup(4, val[1], dependencies[index], mood, POS);
+            var typeGroups = new typeGroup(4, val, dependencies[index], mood, POS);
           }
           resultArray.push(typeGroups);
           console.log(`ROOT/SUBJ?: ${val}`);
@@ -1763,7 +2149,7 @@ async function adjacentWord(queryData, getResponce){
           const mood = sentiments[index].split(" ");
           const POS = Array4[index].split(" ");
           if(val[1] === "like"){
-            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "discourse-prep");
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "discourse-positive");
           }else{
             var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS);
           }
@@ -1822,10 +2208,14 @@ async function adjacentWord(queryData, getResponce){
           const val = sentInput[index].toLowerCase().split(" ");
           const mood = sentiments[index].split(" ");
           const POS = Array4[index].split(" ");
-          if(val[0] === "good" || val[0] === "well") {
-            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "actions-positive");
+          if(val[0] === "good" || val[0] === "fun" || val[0] === "nice") {
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "discourse-positive");
+          }else if(val[0] === "bad" || val[0] === "boring" || val[0] === "mean") {
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "discourse-negetive");
+          }else if(val[0] === "smart"){
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "actions-verbs");
           }else{
-            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "greetings-negetive");
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS);
           }
           resultArray.push(typeGroups);
           console.log(`ROOT?: ${val}`);
@@ -1836,10 +2226,10 @@ async function adjacentWord(queryData, getResponce){
           const POS = Array4[index].split(" ");
           if(val[0] === "no" || val[0] === "nope"){
             var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "Negetory");
-          }else if(val[0] === "yes" || val[0] === "ya") {
-            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "Afffirmative");
+          }else if(val[0] === "yes" || val[0] === "ya" || val[0] === "right") {
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "Affirmative");
           }else if(val[0] === "maybe" || val[0] === "perhaps") {
-            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "Afffirmative");
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "Affirmative");
           }else{
             var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "greetings-negetive");
           }
@@ -1851,8 +2241,6 @@ async function adjacentWord(queryData, getResponce){
           const mood = sentiments[index].split(" ");
           const POS = Array4[index].split(" ");
           if(val[0] === "greetings"){
-            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "greetings-positive");
-          }else if(val[0] === "patrick"){
             var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "greetings-positive");
           }else if(val[0] === "project"){
             var typeGroups = new typeGroup(1, val[0], dependencies[index], mood, POS, "actions-nouns");
@@ -1880,7 +2268,13 @@ async function adjacentWord(queryData, getResponce){
           const val = sentInput[index].toLowerCase().split(" ");
           const mood = sentiments[index].split(" ");
           const POS = Array4[index].split(" ");
-          var typeGroups = new typeGroup(1, val[0], dependencies[index], mood, POS);
+          if(val[0] === "patrick"){
+            var typeGroups = new typeGroup(1, val[0], dependencies[index], mood, POS);
+          }else if(val[0] === "ai"){
+            var typeGroups = new typeGroup(1, val[0], dependencies[index], mood, POS, "actions-verbs");
+          }else{
+            var typeGroups = new typeGroup(1, val[0], dependencies[index], mood, POS);
+          }
           resultArray.push(typeGroups);
           console.log(`ROOT?: ${val}`);
           usedWordsIndex.push(index);
@@ -1909,6 +2303,18 @@ async function adjacentWord(queryData, getResponce){
             var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "actions-think");
           }else if(val[0] === "going"){
             var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "actions-nouns");
+          }else if(val[0] === "working"){
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "actions-verbs");
+          }else if(val[0] === "jumped"){
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "discourse-verbs");
+          }else if(val[0] === "stole"){
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "discourse-verbs");
+          }else if(val[0] === "broke"){
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "discourse-verbs");
+          }else if(val[0] === "called"){
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "discourse-verbs");
+          }else if(val[0] === "gave"){
+            var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS, "discourse-verbs");
           }else{
             var typeGroups = new typeGroup(10, val[0], dependencies[index], mood, POS);
           }
@@ -1974,6 +2380,8 @@ async function adjacentWord(queryData, getResponce){
           const POS = Array4[index].split(" ");
           if(val[1] === "is"){
             var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-think");
+          }else if(val[1] === "fix"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-verbs");
           }else{
             var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS);
           }          resultArray.push(typeGroups);
@@ -2024,9 +2432,12 @@ async function adjacentWord(queryData, getResponce){
           const POS = Array4[index].split(" ");
           if(val[0] === "relax" && val[1] === "to"){
             var typeGroups = new typeGroup(4, val[1], dependencies[index], mood, POS, "getting-to-know-you-positive");
-
+          }else if(val[0] === "have" && val[1] === "do"){
+            var typeGroups = new typeGroup(4, val, dependencies[index], mood, POS, "actions-hobbies-negetive");
+          }else if(val[0] === "know" && val[1] === "do"){
+            var typeGroups = new typeGroup(4, val, dependencies[index], mood, POS, "actions-hobbies-negetive");
           }else {
-            var typeGroups = new typeGroup(4, val[1], dependencies[index], mood, POS);
+            var typeGroups = new typeGroup(4, val, dependencies[index], mood, POS);
           }
           resultArray.push(typeGroups);
           console.log(`EXEPTION: ${val}`);
@@ -2072,8 +2483,16 @@ async function adjacentWord(queryData, getResponce){
             var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS, "actions-nouns");
           }else if(val[1] === "project"){
             var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS, "actions-nouns");
+          }else if(val[1] === "apples"){
+            var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS, "actions-nouns");
+          }else if(val[1] === "oranges"){
+            var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS, "actions-nouns");
+          }else if(val[1] === "bananas"){
+            var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS, "actions-nouns");
+          }else if(val[1] === "movies"){
+            var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS, "actions-nouns");
           }else{
-            var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS);
+            var typeGroups = new typeGroup(8, val, dependencies[index], mood, POS);
           }            
           resultArray.push(typeGroups);
           console.log(`POINTER/NOUN: ${val}`);
@@ -2082,8 +2501,12 @@ async function adjacentWord(queryData, getResponce){
           const val = sentInput[index].toLowerCase().split(" ");
           const mood = sentiments[index].split(" ");
           const POS = Array4[index].split(" ");
-          if(val[1] === "me"){
+          if(val[0] === "talk" &&val[1] === "me"){
+            var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS, "actions-verbs");
+          }else if(val[1] === "me"){
             var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS, "discourse-prep-prop");
+          }else if(val[1] === "you"){
+            var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS);
           }else{
             var typeGroups = new typeGroup(2, val[1], dependencies[index], mood, POS);
           }
@@ -2096,8 +2519,10 @@ async function adjacentWord(queryData, getResponce){
           const POS = Array4[index].split(" ");
           if(val[1] === "Patrick"){
             var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS, "discourse-prep-prop");
+          }else if(val[1] === "ai"){
+            var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS, "actions-verbs");
           }else{
-            var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS, "discourse-prep-prop");
+            var typeGroups = new typeGroup(8, val[1], dependencies[index], mood, POS);
           }          resultArray.push(typeGroups);
           console.log(`POINTER/NOUN: ${val}`);
           usedWordsIndex.push(index);
@@ -2129,8 +2554,26 @@ async function adjacentWord(queryData, getResponce){
             var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns"); 
           }else if(val[1] === "rocket"){
             var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns"); 
+          }else if(val[1] === "ai" || val[1] === "AI"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns"); 
+          }else if(val[1] === "body"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns"); 
+          }else if(val[1] === "fishing"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns"); 
+          }else if(val[1] === "spearfishing"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns"); 
+          }else if(val[1] === "surfing"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns"); 
+          }else if(val[1] === "ocean"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns"); 
+          }else if(val[1] === "water"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns"); 
+          }else if(val[1] === "sand"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns"); 
+          }else if(val[1] === "sunset"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns"); 
           }else{
-            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS);
+            var typeGroups = new typeGroup(5, val, dependencies[index], mood, POS);
           }
           resultArray.push(typeGroups);
           console.log(`POINTER/NOUN: ${val}`);
@@ -2147,12 +2590,32 @@ async function adjacentWord(queryData, getResponce){
           resultArray.push(typeGroups);
           console.log(`POINTER/NOUN: ${val}`);
           usedWordsIndex.push(index);
+        }else if(countOccurrences(actions, sentInput[index]) === 1 && countOccurrences(propNouns, sentInput[index]) === 1){// should be what the sentence is asking/gist failsafe for dictionary
+          const val = sentInput[index].toLowerCase().split(" ");
+          const mood = sentiments[index].split(" ");
+          const POS = Array4[index].split(" ");
+          if(val[0] === "building" && val[1] === "ai"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, 'actions-verbs');
+          }else{
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS);
+          }
+          resultArray.push(typeGroups);
+          console.log(`POINTER/NOUN: ${val}`);
+          usedWordsIndex.push(index);
         }else{
           const val = sentInput[index].toLowerCase().split(" ");
           const mood = sentiments[index].split(" ");
           const POS = Array4[index].split(" ");
           if((val[0] === "do" && val[1] === "what")){
             var typeGroups = new typeGroup(5, val, dependencies[index], mood, POS, "actions-verbs");
+          }else if((val[0] === "think" && val[1] === "ai")){
+            var typeGroups = new typeGroup(5, val, dependencies[index], mood, POS, "actions-verbs");
+          }else if((val[0] === "do" && val[1] === "you")){
+            var typeGroups = new typeGroup(5, val, dependencies[index], mood, POS, "discourse-positive");
+          }else if((val[0] === "told")){
+            var typeGroups = new typeGroup(5, val, dependencies[index], mood, POS, "discourse-verbs");
+          }else if((val[0] === "called")){
+            var typeGroups = new typeGroup(5, val, dependencies[index], mood, POS, "discourse-verbs");
           }else{
             var typeGroups = new typeGroup(5, val, dependencies[index], mood, POS);
           }
@@ -2175,11 +2638,27 @@ async function adjacentWord(queryData, getResponce){
           const val = sentInput[index].toLowerCase().split(" ");
           const mood = sentiments[index].split(" ");
           const POS = Array4[index].split(" ");
-          if(val[0] === "want" && val[1] !== "build"){
-            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-personal-negetive");
+          if(val[0] === "want" && val[1] === "fix"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-verbs");
           }else if(val[0] === "want" && val[1] === "build"){
             var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns");
-          }else {
+          }else if(val[0] === "want" && val[1] === "talk"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-verbs");
+          }else if(val[0] === "want" && val[1] === "go"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-nouns");
+          }else{
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS);
+          }
+          resultArray.push(typeGroups);
+          console.log(`POINTER/NOUN: ${val}`);
+          usedWordsIndex.push(index);
+        }else if(countOccurrences(pastActions, sentInput[index]) === 1 && countOccurrences(adjectives, sentInput[index]) === 1){// should be what the sentence is asking/gist failsafe for dictionary
+          const val = sentInput[index].toLowerCase().split(" ");
+          const mood = sentiments[index].split(" ");
+          const POS = Array4[index].split(" ");
+          if(val[1] === "smart"){
+            var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS, "actions-verbs");
+          }else{
             var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS);
           }
           resultArray.push(typeGroups);
@@ -2218,8 +2697,10 @@ async function adjacentWord(queryData, getResponce){
           var typeGroups = new typeGroup(1, val[1], dependencies[index], mood, POS, "actions-nouns");
         }else if(val[1] === "wheeled"){
           var typeGroups = new typeGroup(1, val[1], dependencies[index], mood, POS, "actions-nouns");
+        }else if(val[1] === "good"){
+          var typeGroups = new typeGroup(1, val[1], dependencies[index], mood, POS, "greetings-positive");
         }else{
-          var typeGroups = new typeGroup(5, val[1], dependencies[index], mood, POS);
+          var typeGroups = new typeGroup(5, val, dependencies[index], mood, POS);
         }
         resultArray.push(typeGroups);
         console.log(`POINTER/NOUN: ${val}`);
@@ -2309,43 +2790,41 @@ async function adjacentWord(queryData, getResponce){
 
 /**************************************************************/
   //assumption genorator
-  if(exclamtion.flat() || dependencies){
-    if(exclamtion.flat().includes('hello') || exclamtion.flat().includes('Hello')){
-      if(subject !== "patrick" && subject !== "Patrick"){
-        assumptionCreate = true;
-      }else{
-        user = "Patrick";
-        assumptionCreate = false;
-      }
-    }else if(dependencies.includes("poss")){
-      if(subject !== "patrick" && subject !== "Patrick"){
-        assumptionCreate = true;
-      }else{
-        user = "Patrick";
-        assumptionCreate = false;
-      }
-    }else if(dependencies.includes("dobj") && resultArray.length === 1){
-      if(subject !== "patrick" && subject !== "Patrick"){
-        assumptionCreate = true;
-      }else{
-        user = "Patrick";
-        assumptionCreate = false;
-      }
-    }else if(dependencies.includes("root") && resultArray.length === 1){
-      if(user !== "patrick" && user !== "Patrick"){
-        assumptionCreate = true;
-      }else{
-        assumptionCreate = false;
-      }
-    }
-  }
+  // if(exclamtion.flat() || dependencies){
+  //   if(exclamtion.flat().includes('hello') || exclamtion.flat().includes('Hello')){
+  //     if(subject !== "patrick" && subject !== "Patrick"){
+  //       assumptionCreate = true;
+  //     }else{
+  //       user = "Patrick";
+  //       assumptionCreate = false;
+  //     }
+  //   }else if(dependencies.includes("poss")){
+  //     if(subject !== "patrick" && subject !== "Patrick"){
+  //       assumptionCreate = true;
+  //     }else{
+  //       user = "Patrick";
+  //       assumptionCreate = false;
+  //     }
+  //   }else if(dependencies.includes("dobj") && resultArray.length === 1){
+  //     if(subject !== "patrick" && subject !== "Patrick"){
+  //       assumptionCreate = true;
+  //     }else{
+  //       user = "Patrick";
+  //       assumptionCreate = false;
+  //     }
+  //   }else if(dependencies.includes("root") && resultArray.length === 1){
+  //     if(user !== "patrick" && user !== "Patrick"){
+  //       assumptionCreate = true;
+  //     }else{
+  //       assumptionCreate = false;
+  //     }
+  //   }
+  // }
   /**************************************************************/
   //next topic genorator
-  if(dependencies){
-    const actionsLower = pastActions.flat().map(w => w.toLowerCase());
-    const nounsLower = nouns.flat().map(w => w.toLowerCase());
-    const adjectivesLower = adjectives.flat().map(w => w.toLowerCase());
-    if(actionsLower.includes('talk') && nounsLower.includes('something') && adjectivesLower.includes('else')){
+  if(savedVar){
+    savedVar = myVariable
+    if(savedVar.toLowerCase() === myVariable.toLowerCase()){
       newTopicCreate = true;
     }else{
       newTopicCreate = false;
@@ -2364,20 +2843,12 @@ async function adjacentWord(queryData, getResponce){
   //get all sentClasses
   let sentArr = []
   resultArray.forEach(item => {
-    if(item?.sentClass) sentArr.push(item.sentClass);
+    if(item?.sentClass){
+      sentArr.push(item.sentClass);
+      botTarget = item.words;
+    } 
   });
   
-  // find most frequent sentClass
-  const freq = {};
-  resultArray.forEach(item => {
-    if(item?.sentClass) freq[item.sentClass] = (freq[item.sentClass] || 0) + 1;
-  });
-  const mostCommon = Object.keys(freq).reduce((a, b) => freq[a] > freq[b] ? a : b);
-
-  // get the object with that sentClass
-  objArray = resultArray.find(item => item?.sentClass === mostCommon);
-  opperand = objArray.words;
-  sentType = objArray.sentClass;
 
   //check if opperand is the same as last time if so retry with second most common sentClass  
   if(resultArray.length > 0){
@@ -2393,7 +2864,6 @@ async function adjacentWord(queryData, getResponce){
   
   
 
-  console.log(sentType);
   function compileSentence(resultArray, subject) {// test sentence
     var validOptions = resultArray
     .filter(group => group !== undefined && group.importance >= 3)
@@ -2411,6 +2881,7 @@ async function adjacentWord(queryData, getResponce){
 /**************************************************************/
   //create objects for missing
   var testReply = compileSentence(resultArray, subject); 
+  console.log(testReply);
 
 
   function findMissingNumbers(arr) {
@@ -2453,9 +2924,7 @@ async function adjacentWord(queryData, getResponce){
 /**************************************************************/
 //create connection
 //find out if person
-  if(subject && sentType === "discourse-prep-nouns"){
-    sentType = "discourse-prep-prop"
-  }
+  
 /**************************************************************/
   //determine sentence by trial and error 
   var mod = sentInput.map(elm => elm.split(" "));
@@ -2465,12 +2934,23 @@ async function adjacentWord(queryData, getResponce){
     reply = getResponce;
   }   
   console.log(reply);
+
+
   return [reply, sentArr];
 }
 
 
+/**************************************************************/
+//pick a new question to ask when the user has gone quiet
 
+function idleQuestion(testOptions, myVariable) {
+  let reply = null;
+  console.log(testOptions.length)
+  if(testOptions.length >= 2){
+    reply = create(testOptions, myVariable)
+  }
+  return reply;
+}
 
-
-module.exports = { createResponce, adjacentWord, trainModel }
+module.exports = { createResponce, adjacentWord, trainModel, idleQuestion }
 
