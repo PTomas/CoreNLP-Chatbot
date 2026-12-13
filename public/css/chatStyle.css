@@ -26,6 +26,16 @@ body {
         rgba(255, 0, 0, 1) 100%
     );
 }
+.target{
+    height: 100px;
+    width: 200px;
+    font-size: 48px;
+    color: red;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
 .score{
     height: 100px;
     width: 200px;
@@ -180,5 +190,10 @@ body {
 
 .btn:hover{
     background-color: #0077ea;
+    color: white;
+}
+/* mic button turns red while recording */
+.micBtn.listening {
+    background-color: rgb(200, 40, 40);
     color: white;
 }

@@ -4,7 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
 const bodyParser = require('body-parser');
-const { createResponce, adjacentWord, trainModel } = require("../controller.js");
+const { createResponce, adjacentWord, trainModel, idleQuestion } = require("../controller.js");
 const control = require("../controller.js");
 
 const { get } = require('https');
@@ -17,6 +17,8 @@ router.use(bodyParser.json())
 router.use(bodyParser.urlencoded({ extended: true }))
 
 let getResponce
+let lastTestOptions = [];
+let lastVariable;
 
 const PIPER = path.join(__dirname, '../piper', process.platform === 'win32' ? 'piper.exe' : 'piper');
 const MODEL = path.join(__dirname, '../en_US-amy-medium.onnx');
@@ -29,6 +31,35 @@ function synthesize(text, outFile) {
     piper.stdin.end(text); // piper reads the text from stdin
   });
 }
+
+// Speech to text with whisper.cpp. The browser sends 16 kHz mono WAV, which is what whisper-cli reads.
+const WHISPER = path.join(__dirname, '../whisper', process.platform === 'win32' ? 'whisper-cli.exe' : 'whisper-cli');
+const WHISPER_MODEL = path.join(__dirname, '../whisper/ggml-base.en.bin');
+
+function transcribe(wavFile) {
+  return new Promise((resolve, reject) => {
+    // -nt: no timestamps, -np: only print the text, -t: CPU threads
+    const whisper = spawn(WHISPER, ['-m', WHISPER_MODEL, '-f', wavFile, '-nt', '-np', '-t', '4']);
+    let text = '';
+    whisper.stdout.on('data', chunk => text += chunk);
+    whisper.on('error', reject);
+    whisper.on('close', code => code === 0 ? resolve(text.trim()) : reject(new Error(`whisper exited ${code}`)));
+  });
+}
+
+router.post('/listen', express.raw({ type: 'audio/wav', limit: '20mb' }), async (req, res) => {
+  const file = path.join(__dirname, `listen-${Date.now()}.wav`);
+  try {
+    fs.writeFileSync(file, req.body);
+    const text = await transcribe(file);
+    res.json({ text: text.replace(/\[BLANK_AUDIO\]/g, '').trim() });// whisper writes [BLANK_AUDIO] for silence
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Speech to text failed');
+  } finally {
+    fs.unlink(file, () => {});
+  }
+});
 
 router.post('/speak', async (req, res) => {
   const file = path.join(__dirname, `reply-${Date.now()}.wav`);
@@ -76,6 +107,10 @@ router.post("/speak", async (req, res) => {
 // });
 
 
+router.get('/idle-question', function (req, res) {
+  res.json({data: idleQuestion(lastSentArr, lastTestOptions, lastSet)})
+});
+
 router.get('/answers', async function (req, res) {
   var answerArray = []
   // let myAnswer = await dataModel.findOne({Query: getResponce}).sort({_id : -1}).limit(1).skip(1).select('Responce')
@@ -85,9 +120,12 @@ router.get('/answers', async function (req, res) {
     return res.json({data: ["I can't reach my language server right now."], score: 0, timer: 0})
   }
 
-  const [reply, sentArr] = await adjacentWord(queryData, getResponce)//respond to complex question
+  const [reply, sentArr, dataType] = await adjacentWord(queryData, getResponce)//respond to complex question
 
-  const [authorize, interval, botScore] = await trainModel(reply, sentArr)//ask more questions answer simple questions 
+  const [authorize, interval, botScore, botTarget, currentSet, testOptions] = await trainModel(reply, sentArr, dataType)//process meaning and ask complex question
+  lastSentArr = sentArr;
+  lastTestOptions = testOptions;
+  lastSet = currentSet;
   answerArray.push(authorize)
   
   
@@ -103,7 +141,7 @@ router.get('/answers', async function (req, res) {
   //   answerArray.push(authorize2)  
   // }
 
-  res.json({data: answerArray, score: botScore, timer: interval})
+  res.json({data: answerArray, score: botScore, timer: interval, target: botTarget})
 
  
 });

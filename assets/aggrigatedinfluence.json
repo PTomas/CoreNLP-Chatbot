@@ -6,6 +6,7 @@
             "I feel trapped and stuck",
             "I'm having a bad day."
           ],
+          "perspective": "negetive",
           "keywords": ["negetive", "trapped", "bad", "not working out"]
         },
         "greetings-positive": {
@@ -14,25 +15,149 @@
             "Im finally happy.",
             "Things have been going well."
           ],
+          "perspective": "positive",
           "keywords": ["positive", "working out", "happy", "going well"]
         },
-        "greetings-deep":{
-            "sentences":[
-                "I want to get better at life.",
-                "I want to know how to fix my life.",
-                "do you you think I can still make a better life?"
-            ],
-        "keywords": ["asertive", "grow", "get better", "fix my life", "make a better life"]
-
-        }, 
         "getting-to-know-you-positive":{
             "sentences":[
                 "What do you do to relax?",
                 "What skills?",
                 "I love making things."
             ],
-        "keywords": ["positive", "relax", "love", "love making things"]
+            "perspective": "positive",
+            "keywords": ["positive", "relax", "love", "love making things"]
 
+        },
+        "actions-nouns-good-coding":{
+            "sentences":[
+                "do you like coding?",
+                "do you like making code?"
+            ],
+            "perspective": "positive",
+            "keywords": ["like coding", "like making code", "like programming", "like making programs"]
+        },
+        "actions-nouns-nutral-coding":{
+            "sentences":[
+                "do you like coding?",
+                "do you like making code?"
+            ],
+            "perspective": "nutral",
+            "keywords": ["coding", "code", "programming", "programs"]
+        },
+        "actions-nouns-bad-coding":{
+            "sentences":[
+                "do you like coding?",
+                "do you like making code?"
+            ],
+            "perspective": "negetive",
+            "keywords": ["dont like programming", "didnt like programming", "dont like coding", "didnt like coding", "dont like making code", "didnt like making code"]
+        },
+        "actions-nouns-good-animations":{
+            "sentences":[
+                "do you like animating?",
+                "do you like making models?"
+            ],
+            "perspective": "positive",
+            "keywords": ["like animating", "like making animations", "like modeling", "like making models"]
+        },
+        "actions-nouns-nutral-animations":{
+            "sentences":[
+                "do you like animating?",
+                "do you like making models?"
+            ],
+            "perspective": "nutral",
+            "keywords": ["animating", "animations", "modeling", "models"]
+        },
+        "actions-nouns-bad-animations":{
+            "sentences":[
+                "do you like animating?",
+                "do you like making models?"
+            ],
+            "perspective": "negetive",
+            "keywords": ["dont like animating", "didnt like animating", "dont like making animations", "didnt like making animations", "dont like modeling", "didnt like modeling", "dont like making models", "didnt like making models"]
+        },
+        "actions-nouns-good-foods":{
+            "sentences":[
+                "what food do you like?",
+                "whats your favorite food?"
+            ],
+            "perspective": "positive",
+            "keywords": ["hamburgers", "candy", "tacos", "steak", "burritos"]
+        },
+        "actions-nouns-nutral-foods":{
+            "sentences":[
+                "what food is ok?",
+                "what food do you like?"
+            ],
+            "perspective": "nutral",
+            "keywords": ["pasta", "fish", "bananas"]
+        },
+        "actions-nouns-bad-foods":{
+            "sentences":[
+                "what food dont you like?",
+                "whats your least favorite food?"
+            ],
+            "perspective": "negetive",
+            "keywords": ["gum", "camp food"]
+        },
+        "actions-nouns-foods":{
+            "sentences":[
+                "I want to eat a apple",
+                "I want to eat a orange",
+                "I want to eat a banana",
+                "I want to eat a potato",
+                "I want to eat a steak",
+                "I want to eat a hamburger",
+                "I want to eat a pizza",
+                "I want to eat pasta",
+                "I want to eat a meatball",
+                "I want to eat fish",
+                "I want to eat chocolate",
+                "I want to eat ice cream",
+                "I want to eat candy"
+            ],
+            "perspective":"positive",
+        "keywords": ["apples", "oranges", "bananas", "potatos", "steak", "hamburgers", "pizza", "pasta", "meatballs", "fish", "chocolate", "ice cream", "candy"]
+
+        },
+        "actions-nouns-video-game-generas":{
+            "sentences":[
+                "I played a video game",
+                "video game was ",
+                "I want to play a video game",
+                "Thinking about video games"
+            ],
+            "perspective": "positive",
+            "keywords": ["sci-fi", "horror", "adventure", "romance", "sim", "simulator", "first person shooter", "fps", "rpg", "role playing game", "open world"]
+        },
+         "actions-nouns-video-games":{
+            "sentences":[
+                "I played a video game",
+                "I want to play a video game",
+                "Thinking about video games"
+            ],
+            "perspective": "positive",
+            "keywords": ["star wars", "lord of the rings", "crysis", "halo"]
+        },
+         "actions-nouns-movie-generas":{
+            "sentences":[
+                "I want to go to the movies",
+                "I saw a movie",
+                "I want to watch a movie",
+                "Thinking about movies"
+            ],
+            "perspective": "positive",
+            "keywords": ["sci-fi", "horror", "adventure", "romance", "comedy"]
+        },
+         "actions-nouns-movies":{
+            "sentences":[
+                "I want to go to the movies",
+                "I saw a movie",
+                "I want to watch a movie",
+                "Thinking about movies"
+            ],
+            "perspective": "positive",
+            "keywords": ["star wars", "lord of the rings", "jurrasic park"]
         },
         "actions-nouns-make":{
             "sentences":[
@@ -49,6 +174,7 @@
                 "Trying to build a rocket",
                 "Trying to build a telescope"
             ],
+            "perspective":"positive",
         "keywords": ["make", "project", "chair", "stool", "robot", "robot-arm", "chatbot", "walker", "car", "jet engine", "spaceship", "rocket", "telescope"]
 
         },
@@ -60,7 +186,8 @@
                 "Thinking about a rocket",
                 "Thinking about a rocketship"
             ],
-        "keywords": ["rocket", "rocketship", "rocket engine", "fins", "nose cone", "payload", "fuel", "recovery"]
+            "perspective":"negetive",
+        "keywords": ["rocket", "rocketship", "rocket engine", "fins", "nose cone", "payload", "fuel", "recovery", "rockets"]
 
         },
         "actions-nouns-robot":{
@@ -70,7 +197,8 @@
                 "Trying to build a robot",
                 "Thinking about robots"
             ],
-        "keywords": ["robot", "robot arm", "bipedal robot", "humanoid robot", "wheeled", "legs", "arms", "wheels", "batteries", "sensors", "microcontroller", "motors", "servo motors", "robot chassis"]
+            "perspective": "positive",
+        "keywords": ["robot", "robot arm", "bipedal robot", "humanoid robot", "wheeled", "legs", "arms", "body", "wheels", "batteries", "sensors", "microcontroller", "motors", "servo motors", "robot chassis", "robots"]
 
         },
         "actions-nouns-chair":{
@@ -80,18 +208,34 @@
                 "Trying to build a chair",
                 "Thinking about chairs"
             ],
-        "keywords": ["chair", "back", "seat", "legs", "arm rest", "cup holders"]
+            "perspective": "positive",
+            "keywords": ["chair", "back", "seat", "legs", "arm rest", "cup holders", "chairs"]
 
         },
-        "actions-nouns-movies":{
+        "actions-nouns-beach":{
             "sentences":[
-                "I want to go to the movies",
-                "I saw a movie",
-                "I want to watch a movie",
-                "Thinking about movies"
+                "I want to go to the beach",
+                "I want to go to the ocean",
+                "I want to see the ocean",
+                "I want to go fishing"
             ],
-        "keywords": ["movie", "movies", "good", "favorite"]
+            "perspective": "positive",
+            "keywords": ["the beach", "the ocean", "the sand", "beach" , "ocean", "sand", "sunsets", "water", "fishing", "spearfishing", "surfing", "swimming"]
 
+        },
+         "actions-nouns-places": {
+            "sentences":[
+                "I want to go to",
+                "Im going to the park",
+                "Im going to hangout with my sister",
+                "Im going to disnyLand",
+                "Im going to the beach",
+                "Im going to my grandpas house",
+                "Im going to hangout",
+                "Where should I go?"
+            ],
+            "perspective": "nutral",
+            "keywords": ["should", "go", "in", "at", "places", "the bar", "a restarunt", "a cafe", "the park", "hangout", "sister", "disneyland", "the beach", "grandpas house", "Minnesota", "Mexico"]
         },
         "actions-nouns-talk-superior":{
             "sentences":[
@@ -103,36 +247,50 @@
                 "Going to talk to my Mom",
                 "Going to talk to my Dad"
             ],
+            "perspective": "negetive",
             "keywords": ["superior", "leader", "congressman", "senator", "postman", "boss", "mom", "dad"]
         },
         "actions-nouns-talk-equal":{
             "sentences":[
-                "Going to talk to a Girl",
+                "Going to talk to a coworker",
                 "Going to talk to a Friend"
             ],
-        "keywords": ["equal", "girl", "friend"]
-
-        },
-        "actions-nouns-places": {
-            "sentences":[
-                "Im going to the park",
-                "Im going to hangout with my sister",
-                "Im going to disnyLand",
-                "Im going to the beach",
-                "Im going to my grandpas house",
-                "Im going to hangout",
-                "Where should I go?"
-            ],
-        "keywords": ["should", "places", "park", "hangout", "sister", "disneyland", "the beach", "grandpas house"]
+            "perspective": "nutral",
+            "keywords": ["equal", "coworker", "friend"]
         },
         "actions-verbs": {
             "sentences":[
+                "what do you want to talk about?",
                 "What can you do?",
                 "Can you ask to help build a robot?",
                 "Can tell me what you think about rules?",
                 "Can you tell me where I should go?"
             ],
-        "keywords": ["what do", "what can", "ask"]
+            "perspective": "nutral",
+            "keywords": ["what do", "what can", "ask"]
+        },
+        "actions-verbs-camping": {
+            "sentences":[
+                "do you like camping?",
+                "What do you do when you are camping?",
+                "where do you go camping?",
+                "why do you like camping?"
+            ],
+            "perspective": "positive",
+            "keywords": ["going camping", "camping", "camp food", "fishing", "hammoking", "a day off"]
+        },
+         "actions-verbs-fix": {
+            "sentences":[
+                "how do I fix my life?",
+                "how do I fix my family?",
+                "how do I fix my job?",
+                "How do I fix my friendships?",
+                "How do I fix my relationships?",
+                "How do I fix my this?"
+
+            ],
+            "perspective": "positive",
+            "keywords": ["life", "family", "job", "jobs", "friendships", "relationships", "this"]
         },
         "actions-personal-negetive":{
             "sentences":[
@@ -140,6 +298,7 @@
                 "Should I keep trying to solve these problems?",
                 "I want to know more about my future."
             ],
+            "perspective": "positive",
             "keywords": ["personal negetive", "family", "problems", "future"]
 
         },
@@ -149,17 +308,78 @@
                 "What do I do?",
                 "Should I go outside or keep working on the computer?"
             ],
+            "perspective": "negetive",
             "keywords": ["personal asertive", "cant decide", "what do I do", "go outside", "keep working on the computer"]
 
         },
-        "self-awareness":{
+        "actions-verbs-ai":{
             "sentences":[
-                "you",
-                "youre ?",
-                "yourself ?"
+                "Im working on you",
+                "Im thinking about ai",
+                "Im want to build an ai",
+                "What makes you think that",
+                "Are you smart?"
             ],
-            "keywords": ["personal"]
+            "perspective": "nutral",
+            "keywords": ["build ai", "ai" , "working on you", "you ai", "you think", "you smart"]
 
+        },
+        "discourse-know":{
+            "sentences":[
+                "I like Patrick",
+                "I like living",
+                "I like helping people",
+                "I dont like being alone",
+                "I dont like angry people",
+                "I dont like appearing dumb"
+            ],
+            "perspective": "nutral",
+            "keywords": ["about", "is", "whats", "what", "which", "like patrick", "like living", "like helping people", "dont like being alone", "dont like angry people", "dont like looking dumb"]
+
+        },
+        "discourse-positive-like":{
+            "sentences":[
+                "I like Patrick",
+                "I like living",
+                "I like helping people",
+                "I like winning",
+                "I like being smart"
+            ],
+            "perspective": "positive",
+            "keywords": ["like patrick", "like living", "like helping people", "like winning", "like being smart", "like", "I"]
+
+        },
+        "discourse-negetive-dislike":{
+            "sentences":[
+                "I dislike angry people",
+                "I dislike strangers",
+                "I dislike being alone",
+                "I dislike loseing",
+                "I dislike appearing dumb"
+            ],
+            "perspective": "negetive",
+            "keywords": ["dislike angry people", "dislike strangers", "dislike being alone", "dislike losing", "dislike appearing dumb"]
+        },
+        "discourse-questions":{
+            "sentences":[
+                "Can I take your order",
+                "What can I get you",
+                "Did you see that",
+                "Oh my gosh",
+                "Guess what"
+            ],
+            "perspective": "positive",
+            "keywords": ["order", "get", "see that", "Oh my gosh", "guess what"]
+        },
+        "discourse-verbs":{
+            "sentences":[
+                "Someone told me to fuck off",
+                "someone jumped over the bench",
+                "someone broke a cup",
+                "someone stole a doughnut"
+            ],
+            "perspective": "positive",
+            "keywords": ["fuck off", "bitch", "gay", "hug", "kiss", "jumped", "broke", "stole"]
         }
     } 
 ]

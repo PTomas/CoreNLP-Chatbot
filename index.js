@@ -42,5 +42,6 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.listen(port, function () {
   console.log('Bot listening on Port ' + port);
+  require('./pairRules.js').generatePairRules();// rebuild the word-pair rules from models.json on every start
 });
 

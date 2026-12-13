@@ -4,21 +4,21 @@
       {
         "sentence": "Things have been going well.",
         "contentType": "actions-positive",
-        "type": "declarative",
+        "type": "advmod",
         "currentSet": "1",
         "score": 1
       },
       {
         "sentence": "Ive finaly found something to be happy about.",
         "contentType": "actions-positive",
-        "type": "declarative",
+        "type": "advmod",
         "currentSet": "2",
         "score": 5
       },
       {
         "sentence": "Its finally working out for me.",
         "contentType": "actions-positive",
-        "type": "declarative",
+        "type": "pobj",
         "currentSet": "3",
         "score": 10
       }
@@ -27,51 +27,44 @@
       {
         "sentence": "Its not working out well.",
         "contentType": "actions-negetive",
-        "type": "declarative",
+        "type": "vmod",
         "currentSet": "1",
         "score": 1
       },
       {
         "sentence": "I feel trapped or stuck.",
         "contentType": "actions-negetive",
-        "type": "declarative",
+        "type": "acomp",
         "currentSet": "2",
         "score": 1
-      },
-      {
-        "sentence": "Its supposed to",
-        "contentType": "actions-negetive",
-        "type": "declarative",
-        "currentSet": "2",
-        "score": 5
-      },
-      {
-        "sentence": "Should I keep trying to solve these problems?",
-        "contentType": "actions-negetive",
-        "type": "interrogative",
-        "currentSet": "3",
-        "score": 10
       }
     ],
     "actions-personal-positive": [
       {
-        "sentence": "Would you rather work on animations or code?",
+        "sentence": "Lets talk",
         "contentType": "actions-personal-positive",
-        "type": "interrogative",
+        "type": "ccomp",
+        "currentSet": "1",
+        "score": 1
+      },
+      {
+        "sentence": "Should I work on animations or code?",
+        "contentType": "actions-personal-positive",
+        "type": "aux",
         "currentSet": "1",
         "score": 5
       },
       {
         "sentence": "I want to get a good job.",
         "contentType": "actions-personal-positive",
-        "type": "declarative",
+        "type": "dobj",
         "currentSet": "2",
         "score": 10
       },
       {
         "sentence": "What am I supposed to do.",
         "contentType": "actions-personal-positive",
-        "type": "declarative",
+        "type": "xcomp",
         "currentSet": "3",
         "score": 1
       }
@@ -80,44 +73,51 @@
       {
         "sentence": "Do you want to hear about any of the projects Im working on?",
         "contentType": "actions-personal-negetive",
-        "type": "interrogative",
+        "type": "prep",
         "currentSet": "1",
         "score": 1
       },
       {
         "sentence": "Should I keep trying to solve these problems?",
         "contentType": "actions-personal-negetive",
-        "type": "interrogative",
+        "type": "xcomp",
         "currentSet": "2",
         "score": 10
       },
       {
         "sentence": "How do I get closer to my family?",
         "contentType": "actions-personal-negetive",
-        "type": "interrogative",
+        "type": "acomp",
         "currentSet": "3",
         "score": 5
       }
     ],
-    "actions-personal-asertive": [
+    "actions-personal-nutral": [
       {
         "sentence": "What do I do?",
-        "contentType": "actions-personal-asertive",
-        "type": "interrogative",
+        "contentType": "actions-personal-nutral",
+        "type": "root",
+        "currentSet": "1",
+        "score": 1
+      },
+      {
+        "sentence": "I dont know?",
+        "contentType": "actions-personal-nutral",
+        "type": "root",
         "currentSet": "1",
         "score": 1
       },
       {
         "sentence": "Should I go outside or keep working on the computer?",
-        "contentType": "actions-personal-asertive",
-        "type": "interrogative",
+        "contentType": "actions-personal-nutral",
+        "type": "pobj",
         "currentSet": "2",
         "score": 10
       },
       {
         "sentence": "I cant decide what to do?",
-        "contentType": "actions-personal-asertive",
-        "type": "interrogative",
+        "contentType": "actions-personal-nutral",
+        "type": "nsubj",
         "currentSet": "3",
         "score": 5
       }
@@ -126,21 +126,21 @@
       {
         "sentence": "I will",
         "contentType": "actions-assertive-positive",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "1",
         "score": 10
       },
       {
         "sentence": "I guess I could try that.",
         "contentType": "actions-assertive-positive",
-        "type": "declarative",
+        "type": "nsubj",
         "currentSet": "2",
         "score": 5
       },
       {
         "sentence": "How should I?",
         "contentType": "actions-assertive-positive",
-        "type": "interrogative",
+        "type": "dep",
         "currentSet": "3",
         "score": 1
       }
@@ -149,28 +149,21 @@
       {
         "sentence": "It works.",
         "contentType": "actions-hobbies-positive",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "1",
         "score": 1
       },
       {
         "sentence": "You can come with me now.",
         "contentType": "actions-hobbies-positive",
-        "type": "declarative",
+        "type": "advmod",
         "currentSet": "1",
         "score": 1
       },
       {
-        "sentence": "Its supposed to",
+        "sentence": "I have an idea?",
         "contentType": "actions-hobbies-positive",
-        "type": "interrogative",
-        "currentSet": "2",
-        "score": 5
-      },
-      {
-        "sentence": "Should I keep trying to fix it?",
-        "contentType": "actions-hobbies-positive",
-        "type": "interrogative",
+        "type": "dobj",
         "currentSet": "3",
         "score": 10
       }
@@ -179,102 +172,137 @@
       {
         "sentence": "Its didnt work.",
         "contentType": "actions-hobbies-negetive",
-        "type": "declarative",
+        "type": "nsubj",
         "currentSet": "1",
         "score": 1
       },
       {
         "sentence": "Its supposed to",
         "contentType": "actions-hobbies-negetive",
-        "type": "interrogative",
+        "type": "nsubj",
         "currentSet": "2",
         "score": 5
       },
       {
         "sentence": "Should I keep trying to fix it?",
         "contentType": "actions-hobbies-negetive",
-        "type": "interrogative",
-        "currentSet": "3",
+        "type": "xcomp",
+        "currentSet": "2",
         "score": 10
+      },
+      {
+        "sentence": "I dont have an idea",
+        "contentType": "actions-hobbies-negetive",
+        "type": "aux",
+        "currentSet": "3",
+        "score": 5
       }
     ],
     "actions-verbs": [
       {
         "sentence": "what are you good at?",
         "contentType": "actions-verbs",
-        "type": "declarative",
+        "type": "prep",
         "currentSet": "1",
         "score": 5
       },
       {
         "sentence": "what can I ask you?",
         "contentType": "actions-verbs",
-        "type": "declarative",
+        "type": "dep",
         "currentSet": "1",
         "score": 5
       },
       {
-        "sentence": "answer all",
+        "sentence": "how can I fix ",
         "contentType": "actions-verbs",
-        "type": "declarative",
+        "type": "root",
+        "currentSet": "1",
+        "score": 5
+      },
+      {
+        "sentence": "Im working on you",
+        "contentType": "actions-verbs",
+        "type": "root",
         "currentSet": "2",
         "score": 8
       },
       {
         "sentence": "what makes you ",
         "contentType": "actions-verbs",
-        "type": "declarative",
+        "type": "dobj",
         "currentSet": "3",
         "score": 10
+      },
+      {
+        "sentence": "are you smart ",
+        "contentType": "actions-verbs",
+        "type": "root",
+        "currentSet": "3",
+        "score": 10
+      },
+      {
+        "sentence": "Im working on ai",
+        "contentType": "actions-verbs",
+        "type": "pobj",
+        "currentSet": "3",
+        "score": 10
+      },
+      {
+        "sentence": "What can you do?",
+        "contentType": "actions-verbs",
+        "type": "nsubj",
+        "currentSet": "1",
+        "score": 5
       }
     ],
     "actions-nouns": [
       {
         "sentence": "This project  ",
         "contentType": "actions-nouns",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "1",
         "score": 10
       },
       {
         "sentence": "Im working on a ",
         "contentType": "actions-nouns",
-        "type": "declarative",
+        "type": "pobj",
         "currentSet": "2",
         "score": 5
       },
       {
         "sentence": "Trying to make a ",
         "contentType": "actions-nouns",
-        "type": "declarative",
+        "type": "dobj",
         "currentSet": "2",
-        "score": 5
-      },
-      {
-        "sentence": "Thinking about a ",
-        "contentType": "actions-nouns",
-        "type": "declarative",
-        "currentSet": "3",
         "score": 5
       },
       {
         "sentence": "Going to talk to ",
         "contentType": "actions-nouns",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "2",
         "score": 10
       },
       {
-        "sentence": "Im going to the ",
+        "sentence": "Should I go to ",
         "contentType": "actions-nouns",
-        "type": "declarative",
+        "type": "prep",
         "currentSet": "2",
         "score": 1
       },
       {
-        "sentence": "Should I go to ",
+        "sentence": "Where should I go ",
         "contentType": "actions-nouns",
-        "type": "declarative",
+        "type": "prep",
+        "currentSet": "2",
+        "score": 1
+      },
+      {
+        "sentence": "We're at the",
+        "contentType": "actions-nouns",
+        "type": "pobj",
         "currentSet": "2",
         "score": 1
       }
@@ -283,90 +311,83 @@
       {
         "sentence": "Do you think patrick is good.",
         "contentType": "actions-think",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "1",
         "score": 1
       },
       {
         "sentence": "Do you think rules are meant to be broken?",
         "contentType": "actions-think",
-        "type": "interrogative",
+        "type": "root",
         "currentSet": "2",
         "score": 5
       },
       {
         "sentence": "Do you think Patrick is ready to move out?",
         "contentType": "actions-think",
-        "type": "interrogative",
+        "type": "root",
         "currentSet": "3",
         "score": 10
       }
     ],
     "greetings-positive": [
       {
-        "sentence": "Hello my name is Patrick?",
+        "sentence": "Hello",
         "contentType": "greetings-positive",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "1",
         "score": 10
       },
       {
+        "sentence": "How are you?",
+        "contentType": "greetings-positive",
+        "type": "nsubj",
+        "currentSet": "2",
+        "score": 1
+      },
+      {
         "sentence": "Whats new with you?",
         "contentType": "greetings-positive",
-        "type": "interrogative",
+        "type": "dep",
         "currentSet": "2",
         "score": 1
       },
       {
         "sentence": "whats up?",
         "contentType": "greetings-positive",
-        "type": "interrogative",
+        "type": "prt",
         "currentSet": "3",
         "score": 5
       }
     ],
     "greetings-negetive": [
       {
-        "sentence": "Hello, my name is",
+        "sentence": "Hey",
         "contentType": "greetings-negetive",
-        "type": "interrogative",
-        "currentSet": "1",
-        "score": 10
-      },
-      {
-        "sentence": "Hey, whats up.",
-        "contentType": "greetings-negetive",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "2",
         "score": 5
       },
       {
-        "sentence": "I'm having a bad day.",
+        "sentence": "whats up with you.",
         "contentType": "greetings-negetive",
-        "type": "interrogative",
+        "type": "prep",
         "currentSet": "3",
         "score": 1
       }
     ],
-    "greetings-asertive": [
-      {
-        "sentence": "What can you do?",
-        "contentType": "greetings-asertive",
-        "type": "interrogative",
-        "currentSet": "1",
-        "score": 5
-      },
+    "greetings-nutral": [
       {
         "sentence": "I want to get better at life.",
-        "contentType": "greetings-asertive",
-        "type": "interrogative",
+        "contentType": "greetings-nutral",
+        "type": "pobj",
         "currentSet": "2",
         "score": 10
       },
       {
         "sentence": "I want to know how to fix my life.",
-        "contentType": "greetings-asertive",
-        "type": "interrogative",
+        "contentType": "greetings-nutral",
+        "type": "aux",
         "currentSet": "3",
         "score": 5
       }
@@ -375,67 +396,67 @@
       {
         "sentence": "What do you do to relax?",
         "contentType": "getting-to-know-you-positive",
-        "type": "interrogative",
+        "type": "aux",
         "currentSet": "1",
         "score": 5
       },
       {
-        "sentence": "What skills?",
+        "sentence": "What do you do for fun?",
         "contentType": "getting-to-know-you-positive",
-        "type": "interrogative",
+        "type": "pobj",
         "currentSet": "2",
         "score": 10
       },
       {
-        "sentence": "I love making things.",
+        "sentence": "If you had one wish what would it be.",
         "contentType": "getting-to-know-you-positive",
-        "type": "declarative",
+        "type": "dobj",
         "currentSet": "3",
         "score": 1
       }
     ],
     "getting-to-know-you-negetive": [
       {
-        "sentence": "Why do I feel so alone?",
+        "sentence": "Thats crazy.",
         "contentType": "getting-to-know-you-negetive",
-        "type": "interrogative",
+        "type": "root",
         "currentSet": "1",
         "score": 1
       },
       {
         "sentence": "do you you think I can still make a better life?",
         "contentType": "getting-to-know-you-negetive",
-        "type": "interrogative",
+        "type": "advmod",
         "currentSet": "2",
         "score": 10
       },
       {
-        "sentence": "Do you think Ill ever be happy?",
+        "sentence": "Why do I feel so alone?",
         "contentType": "getting-to-know-you-negetive",
-        "type": "interrogative",
+        "type": "advmod",
         "currentSet": "3",
         "score": 5
       }
     ],
-    "getting-to-know-you-asertive": [
+    "getting-to-know-you-nutral": [
       {
         "sentence": "I feel like I am getting better.",
-        "contentType": "getting-to-know-you-asertive",
-        "type": "declarative",
+        "contentType": "getting-to-know-you-nutral",
+        "type": "nsubj",
         "currentSet": "1",
         "score": 5
       },
       {
         "sentence": "I want to know more about my future.",
-        "contentType": "getting-to-know-you-asertive",
-        "type": "declarative",
+        "contentType": "getting-to-know-you-nutral",
+        "type": "pobj",
         "currentSet": "2",
         "score": 10
       },
       {
         "sentence": "I want a better life.",
-        "contentType": "getting-to-know-you-asertive",
-        "type": "declarative",
+        "contentType": "getting-to-know-you-nutral",
+        "type": "amod",
         "currentSet": "3",
         "score": 1
       }
@@ -444,185 +465,745 @@
       {
         "sentence": "No",
         "contentType": "Negetory",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "1",
         "score": 1
       },
       {
         "sentence": "No",
         "contentType": "Negetory",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "2",
         "score": 1
       },
       {
         "sentence": "No",
         "contentType": "Negetory",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "3",
         "score": 1
       }
     ],
-    "Afffirmative": [
+    "Affirmative": [
       {
         "sentence": "Yes",
-        "contentType": "Afffirmative",
-        "type": "declarative",
+        "contentType": "Affirmative",
+        "type": "root",
         "currentSet": "1",
         "score": 1
       },
       {
         "sentence": "Yes",
-        "contentType": "Afffirmative",
-        "type": "declarative",
+        "contentType": "Affirmative",
+        "type": "root",
         "currentSet": "2",
         "score": 1
       },
       {
         "sentence": "Yes",
-        "contentType": "Afffirmative",
-        "type": "declarative",
+        "contentType": "Affirmative",
+        "type": "root",
         "currentSet": "3",
         "score": 1
       }
     ],
     "self-awareness": [
       {
-        "sentence": "you",
+        "sentence": "What is that",
         "contentType": "self-awareness",
-        "type": "declarative",
+        "type": "nsubj",
         "currentSet": "1",
         "score": 10
       },
       {
-        "sentence": "youre ?",
+        "sentence": "What are you",
         "contentType": "self-awareness",
-        "type": "declarative",
+        "type": "nsubj",
+        "currentSet": "1",
+        "score": 5
+      },
+      {
+        "sentence": "Tell them what you are",
+        "contentType": "self-awareness",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 5
+      },
+      {
+        "sentence": "How does it work",
+        "contentType": "self-awareness",
+        "type": "root",
         "currentSet": "2",
         "score": 5
       },
       {
-        "sentence": "yourself ?",
+        "sentence": "How do you work",
         "contentType": "self-awareness",
-        "type": "declarative",
+        "type": "root",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "Tell them how you think",
+        "contentType": "self-awareness",
+        "type": "dep",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "Does it have feelings",
+        "contentType": "self-awareness",
+        "type": "dobj",
+        "currentSet": "3",
+        "score": 1
+      },
+      {
+        "sentence": "Do you have feelings",
+        "contentType": "self-awareness",
+        "type": "dobj",
+        "currentSet": "3",
+        "score": 1
+      },
+      {
+        "sentence": "How does your mood work?",
+        "contentType": "self-awareness",
+        "type": "root",
         "currentSet": "3",
         "score": 1
       }
     ],
-    "discourse-nouns": [
+    "discourse-know": [
       {
-        "sentence": "",
-        "contentType": "discourse-nouns",
-        "type": "declarative",
+        "sentence": "what do you know about",
+        "contentType": "discourse-know",
+        "type": "nsubj",
         "currentSet": "1",
         "score": 10
       },
       {
-        "sentence": "",
-        "contentType": "discourse-nouns",
-        "type": "declarative",
+        "sentence": "did you know",
+        "contentType": "discourse-know",
+        "type": "nsubj",
         "currentSet": "2",
         "score": 5
       },
       {
-        "sentence": "",
-        "contentType": "discourse-nouns",
-        "type": "declarative",
+        "sentence": "do you know anything about",
+        "contentType": "discourse-know",
+        "type": "nsubj",
+        "currentSet": "3",
+        "score": 1
+      }
+    ],
+    "discourse-positive": [
+      {
+        "sentence": "is good",
+        "contentType": "discourse-positive",
+        "type": "root",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "is great",
+        "contentType": "discourse-positive",
+        "type": "root",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "is fun",
+        "contentType": "discourse-positive",
+        "type": "root",
+        "currentSet": "1",
+        "score": 1
+      },
+      {
+        "sentence": "I like",
+        "contentType": "discourse-positive",
+        "type": "root",
+        "currentSet": "1",
+        "score": 1
+      },
+      {
+        "sentence": "do you like apples",
+        "contentType": "discourse-positive",
+        "type": "prep",
+        "currentSet": "2",
+        "score": 1
+      }
+    ],
+    "discourse-negetive": [
+      {
+        "sentence": "is bad",
+        "contentType": "discourse-negetive",
+        "type": "root",
+        "currentSet": "1",
+        "score": 5
+      },{
+        "sentence": "is is terrible",
+        "contentType": "discourse-negetive",
+        "type": "root",
+        "currentSet": "1",
+        "score": 5
+      },
+      {
+        "sentence": "dislike",
+        "contentType": "discourse-negetive",
+        "type": "root",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "is boring",
+        "contentType": "discourse-negetive",
+        "type": "root",
+        "currentSet": "3",
+        "score": 1
+      }
+    ],
+    "discourse-questions": [
+      {
+        "sentence": "Can I take your order.",
+        "contentType": "discourse-questions",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "What can I get you.",
+        "contentType": "discourse-questions",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "Did you see that.",
+        "contentType": "discourse-questions",
+        "type": "dobj",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "Oh my gosh",
+        "contentType": "discourse-questions",
+        "type": "root",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "Guess what!",
+        "contentType": "discourse-questions",
+        "type": "dep",
+        "currentSet": "2",
+        "score": 1
+      },
+      {
+        "sentence": "Are you having fun",
+        "contentType": "discourse-questions",
+        "type": "",
+        "currentSet": "3",
+        "score": 1
+      }
+    ],
+    "discourse-statements": [
+      {
+        "sentence": "don't be ",
+        "contentType": "discourse-statements",
+        "type": "cop",
+        "currentSet": "1",
+        "score": 1
+      },
+      {
+        "sentence": "stop",
+        "contentType": "discourse-statements",
+        "type": "root",
+        "currentSet": "1",
+        "score": 1
+      },
+      {
+        "sentence": "That was nice",
+        "contentType": "discourse-statements",
+        "type": "",
+        "currentSet": "2",
+        "score": 1
+      },
+      {
+        "sentence": "Thank you",
+        "contentType": "discourse-statements",
+        "type": "",
+        "currentSet": "2",
+        "score": 1
+      }
+    ],
+    "discourse-adjectives-positive": [
+      {
+        "sentence": "is quiet",
+        "contentType": "discourse-adjectives-positive",
+        "type": "root",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "is smart",
+        "contentType": "discourse-adjectives-positive",
+        "type": "root",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "is helpful",
+        "contentType": "discourse-adjectives-positive",
+        "type": "root",
+        "currentSet": "3",
+        "score": 1
+      },
+      {
+        "sentence": "is nice",
+        "contentType": "discourse-adjectives-positive",
+        "type": "root",
+        "currentSet": "3",
+        "score": 1
+      }
+    ],
+    "discourse-adjectives-negetive": [
+      {
+        "sentence": "is loud",
+        "contentType": "discourse-adjectives-negetive",
+        "type": "root",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "is stupid",
+        "contentType": "discourse-adjectives-negetive",
+        "type": "root",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "is hurtful",
+        "contentType": "discourse-adjectives-negetive",
+        "type": "root",
+        "currentSet": "3",
+        "score": 1
+      },
+      {
+        "sentence": "is angry",
+        "contentType": "discourse-adjectives-negetive",
+        "type": "root",
+        "currentSet": "3",
+        "score": 1
+      },
+      {
+        "sentence": "is mean",
+        "contentType": "discourse-adjectives-negetive",
+        "type": "root",
         "currentSet": "3",
         "score": 1
       }
     ],
     "discourse-adjectives": [
       {
-        "sentence": "",
+        "sentence": "is fast",
         "contentType": "discourse-adjectives",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "1",
         "score": 10
       },
       {
-        "sentence": "",
+        "sentence": "is slow",
         "contentType": "discourse-adjectives",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "2",
         "score": 5
       },
       {
-        "sentence": "",
+        "sentence": "is strong",
         "contentType": "discourse-adjectives",
-        "type": "declarative",
+        "type": "root",
         "currentSet": "3",
         "score": 1
+      }
+    ],
+    "discourse-nouns": [
+       {
+        "sentence": "a person",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "a man",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "a woman",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "a person",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "a man",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "a woman",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "that person",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "that man",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "that woman",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "that person",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "that man",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "that woman",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "a cup",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "2",
+        "score": 10
+      },
+      {
+        "sentence": "a glass",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "2",
+        "score": 10
+      },
+      {
+        "sentence": "a lighter",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "2",
+        "score": 10
+      },
+      {
+        "sentence": "a cup",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "2",
+        "score": 10
+      },
+      {
+        "sentence": "a glass",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "2",
+        "score": 10
+      },
+      {
+        "sentence": "a lighter",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "2",
+        "score": 10
+      },
+      {
+        "sentence": "a lighter",
+        "contentType": "discourse-nouns",
+        "type": "acomp",
+        "currentSet": "2",
+        "score": 10
+      },
+      {
+        "sentence": "The waves",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "3",
+        "score": 5
+      },
+      {
+        "sentence": "The trees",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "3",
+        "score": 5
+      },
+      {
+        "sentence": "The sand",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "3",
+        "score": 5
+      },
+      {
+        "sentence": "The wind",
+        "contentType": "discourse-nouns",
+        "type": "nsubj",
+        "currentSet": "3",
+        "score": 5
+      },
+      {
+        "sentence": "The trees",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "3",
+        "score": 5
+      },
+      {
+        "sentence": "The sand",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "3",
+        "score": 5
+      },
+      {
+        "sentence": "The wind",
+        "contentType": "discourse-nouns",
+        "type": "dobj",
+        "currentSet": "3",
+        "score": 5
       }
     ],
     "discourse-PropNouns": [
       {
-        "sentence": "",
+        "sentence": "My chatbot ",
         "contentType": "discourse-PropNouns",
-        "type": "declarative",
+        "type": "nsubj",
         "currentSet": "1",
         "score": 10
       },
       {
-        "sentence": "",
+        "sentence": "The chatbot",
         "contentType": "discourse-PropNouns",
-        "type": "declarative",
+        "type": "nsubj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "Your chatbot",
+        "contentType": "discourse-PropNouns",
+        "type": "nsubj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "My chatbot ",
+        "contentType": "discourse-PropNouns",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "The chatbot",
+        "contentType": "discourse-PropNouns",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "Your chatbot",
+        "contentType": "discourse-PropNouns",
+        "type": "dobj",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "This project",
+        "contentType": "discourse-PropNouns",
+        "type": "nsubj",
         "currentSet": "2",
         "score": 5
       },
       {
-        "sentence": "its",
+        "sentence": "My projects",
         "contentType": "discourse-PropNouns",
-        "type": "declarative",
+        "type": "nsubj",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "The project",
+        "contentType": "discourse-PropNouns",
+        "type": "nsubj",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "Your projects",
+        "contentType": "discourse-PropNouns",
+        "type": "nsubj",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "This project",
+        "contentType": "discourse-PropNouns",
+        "type": "dobj",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "My projects",
+        "contentType": "discourse-PropNouns",
+        "type": "dobj",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "The project",
+        "contentType": "discourse-PropNouns",
+        "type": "dobj",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "Your projects",
+        "contentType": "discourse-PropNouns",
+        "type": "dobj",
+        "currentSet": "2",
+        "score": 5
+      },
+      {
+        "sentence": "Your ideas",
+        "contentType": "discourse-PropNouns",
+        "type": "nsubj",
+        "currentSet": "3",
+        "score": 1
+      },
+      {
+        "sentence": "Your ideas",
+        "contentType": "discourse-PropNouns",
+        "type": "dobj",
         "currentSet": "3",
         "score": 1
       }
     ],
-    "discourse-prep-nouns": [
+    "discourse-verbs-positive": [
       {
-        "sentence": "do you like name",
-        "contentType": "discourse-prep-nouns",
-        "type": "declarative",
+        "sentence": "gave",
+        "contentType": "discourse-verbs-positive",
+        "type": "root",
         "currentSet": "1",
-        "score": 10
+        "score": 5
       },
       {
-        "sentence": "do you like bread",
-        "contentType": "discourse-prep-nouns",
-        "type": "declarative",
+        "sentence": "helped",
+        "contentType": "discourse-verbs-positive",
+        "type": "root",
         "currentSet": "2",
         "score": 5
       },
       {
-        "sentence": "do you like people",
-        "contentType": "discourse-prep-nouns",
-        "type": "declarative",
+        "sentence": "told",
+        "contentType": "discourse-verbs-positive",
+        "type": "root",
         "currentSet": "3",
         "score": 1
       }
     ],
-
-    "discourse-prep-prop": [
+    "discourse-verbs-negetive": [
       {
-        "sentence": "do you like Patrick",
-        "contentType": "discourse-prep-prop",
-        "type": "declarative",
+        "sentence": "shoved",
+        "contentType": "discourse-verbs-negetive",
+        "type": "root",
         "currentSet": "1",
-        "score": 10
+        "score": 5
       },
       {
-        "sentence": "do you like",
-        "contentType": "discourse-prep-prop",
-        "type": "declarative",
+        "sentence": "pushed",
+        "contentType": "discourse-verbs-negetive",
+        "type": "root",
+        "currentSet": "1",
+        "score": 5
+      },
+      {
+        "sentence": "broke",
+        "contentType": "discourse-verbs-negetive",
+        "type": "root",
         "currentSet": "2",
         "score": 5
       },
       {
-        "sentence": "",
-        "contentType": "discourse-prep-prop",
-        "type": "declarative",
+        "sentence": "took",
+        "contentType": "discourse-verbs-negetive",
+        "type": "root",
         "currentSet": "3",
         "score": 1
+      },
+      {
+        "sentence": "stole",
+        "contentType": "discourse-verbs-negetive",
+        "type": "root",
+        "currentSet": "3",
+        "score": 1
+      }
+    ],
+    "discourse-verbs": [
+      {
+        "sentence": "called",
+        "contentType": "discourse-verbs",
+        "type": "root",
+        "currentSet": "1",
+        "score": 10
+      },
+      {
+        "sentence": "jumped",
+        "contentType": "discourse-verbs",
+        "type": "root",
+        "currentSet": "2",
+        "score": 10
+      },
+      {
+        "sentence": "ran",
+        "contentType": "discourse-verbs",
+        "type": "root",
+        "currentSet": "3",
+        "score": 10
       }
     ]
   }

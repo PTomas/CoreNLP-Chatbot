@@ -1,0 +1,1145 @@
+[
+  {
+    "dep": "advmod",
+    "words": [
+      "going",
+      "well"
+    ],
+    "sentClass": "actions-positive",
+    "sentence": "Things have been going well."
+  },
+  {
+    "dep": "advmod",
+    "words": [
+      "found",
+      "finaly"
+    ],
+    "sentClass": "actions-positive",
+    "sentence": "Ive finaly found something to be happy about."
+  },
+  {
+    "dep": "advmod",
+    "words": [
+      "happy",
+      "about"
+    ],
+    "sentClass": "actions-positive",
+    "sentence": "Ive finaly found something to be happy about."
+  },
+  {
+    "dep": "pobj",
+    "words": [
+      "for",
+      "me"
+    ],
+    "sentClass": "actions-positive",
+    "sentence": "Its finally working out for me."
+  },
+  {
+    "dep": "vmod",
+    "words": [
+      "not",
+      "working"
+    ],
+    "sentClass": "actions-negetive",
+    "sentence": "Its not working out well."
+  },
+  {
+    "dep": "acomp",
+    "words": [
+      "feel",
+      "trapped"
+    ],
+    "sentClass": "actions-negetive",
+    "sentence": "I feel trapped or stuck."
+  },
+  {
+    "dep": "ccomp",
+    "words": [
+      "*",
+      "lets"
+    ],
+    "sentClass": "actions-personal-positive",
+    "sentence": "Lets talk"
+  },
+  {
+    "dep": "aux",
+    "words": [
+      "work",
+      "should"
+    ],
+    "sentClass": "actions-personal-positive",
+    "sentence": "Should I work on animations or code?"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "get",
+      "job"
+    ],
+    "sentClass": "actions-personal-positive",
+    "sentence": "I want to get a good job."
+  },
+  {
+    "dep": "xcomp",
+    "words": [
+      "supposed",
+      "do"
+    ],
+    "sentClass": "actions-personal-positive",
+    "sentence": "What am I supposed to do."
+  },
+  {
+    "dep": "prep",
+    "words": [
+      "hear",
+      "about"
+    ],
+    "sentClass": "actions-personal-negetive",
+    "sentence": "Do you want to hear about any of the projects Im working on?"
+  },
+  {
+    "dep": "prep",
+    "words": [
+      "any",
+      "of"
+    ],
+    "sentClass": "actions-personal-negetive",
+    "sentence": "Do you want to hear about any of the projects Im working on?"
+  },
+  {
+    "dep": "prep",
+    "words": [
+      "working",
+      "on"
+    ],
+    "sentClass": "actions-personal-negetive",
+    "sentence": "Do you want to hear about any of the projects Im working on?"
+  },
+  {
+    "dep": "xcomp",
+    "words": [
+      "trying",
+      "solve"
+    ],
+    "sentClass": "actions-personal-negetive",
+    "sentence": "Should I keep trying to solve these problems?"
+  },
+  {
+    "dep": "acomp",
+    "words": [
+      "get",
+      "closer"
+    ],
+    "sentClass": "actions-personal-negetive",
+    "sentence": "How do I get closer to my family?"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "know"
+    ],
+    "sentClass": "actions-personal-nutral",
+    "sentence": "I dont know?"
+  },
+  {
+    "dep": "pobj",
+    "words": [
+      "on",
+      "computer"
+    ],
+    "sentClass": "actions-personal-nutral",
+    "sentence": "Should I go outside or keep working on the computer?"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "decide",
+      "i"
+    ],
+    "sentClass": "actions-personal-nutral",
+    "sentence": "I cant decide what to do?"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "decide",
+      "cant"
+    ],
+    "sentClass": "actions-personal-nutral",
+    "sentence": "I cant decide what to do?"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "guess",
+      "i"
+    ],
+    "sentClass": "actions-assertive-positive",
+    "sentence": "I guess I could try that."
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "try",
+      "i"
+    ],
+    "sentClass": "actions-assertive-positive",
+    "sentence": "I guess I could try that."
+  },
+  {
+    "dep": "root",
+    "words": [
+      "works"
+    ],
+    "sentClass": "actions-hobbies-positive",
+    "sentence": "It works."
+  },
+  {
+    "dep": "advmod",
+    "words": [
+      "come",
+      "now"
+    ],
+    "sentClass": "actions-hobbies-positive",
+    "sentence": "You can come with me now."
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "have",
+      "idea"
+    ],
+    "sentClass": "actions-hobbies-positive",
+    "sentence": "I have an idea?"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "work",
+      "its"
+    ],
+    "sentClass": "actions-hobbies-negetive",
+    "sentence": "Its didnt work."
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "supposed",
+      "its"
+    ],
+    "sentClass": "actions-hobbies-negetive",
+    "sentence": "Its supposed to"
+  },
+  {
+    "dep": "xcomp",
+    "words": [
+      "trying",
+      "fix"
+    ],
+    "sentClass": "actions-hobbies-negetive",
+    "sentence": "Should I keep trying to fix it?"
+  },
+  {
+    "dep": "prep",
+    "words": [
+      "good",
+      "at"
+    ],
+    "sentClass": "actions-verbs",
+    "sentence": "what are you good at?"
+  },
+  {
+    "dep": "dep",
+    "words": [
+      "ask",
+      "what"
+    ],
+    "sentClass": "actions-verbs",
+    "sentence": "what can I ask you?"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "fix"
+    ],
+    "sentClass": "actions-verbs",
+    "sentence": "how can I fix"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "working"
+    ],
+    "sentClass": "actions-verbs",
+    "sentence": "Im working on you"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "makes",
+      "you"
+    ],
+    "sentClass": "actions-verbs",
+    "sentence": "what makes you"
+  },
+  {
+    "dep": "pobj",
+    "words": [
+      "on",
+      "ai"
+    ],
+    "sentClass": "actions-verbs",
+    "sentence": "Im working on ai"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "project"
+    ],
+    "sentClass": "actions-nouns",
+    "sentence": "This project"
+  },
+  {
+    "dep": "pobj",
+    "words": [
+      "on",
+      "a"
+    ],
+    "sentClass": "actions-nouns",
+    "sentence": "Im working on a"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "make",
+      "a"
+    ],
+    "sentClass": "actions-nouns",
+    "sentence": "Trying to make a"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "going"
+    ],
+    "sentClass": "actions-nouns",
+    "sentence": "Going to talk to"
+  },
+  {
+    "dep": "prep",
+    "words": [
+      "go",
+      "to"
+    ],
+    "sentClass": "actions-nouns",
+    "sentence": "Should I go to"
+  },
+  {
+    "dep": "prep",
+    "words": [
+      "*",
+      "go"
+    ],
+    "sentClass": "actions-nouns",
+    "sentence": "Where should I go"
+  },
+  {
+    "dep": "pobj",
+    "words": [
+      "at",
+      "the"
+    ],
+    "sentClass": "actions-nouns",
+    "sentence": "We're at the"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "think"
+    ],
+    "sentClass": "actions-think",
+    "sentence": "Do you think patrick is good."
+  },
+  {
+    "dep": "root",
+    "words": [
+      "hello"
+    ],
+    "sentClass": "greetings-positive",
+    "sentence": "Hello"
+  },
+  {
+    "dep": "dep",
+    "words": [
+      "whats",
+      "new"
+    ],
+    "sentClass": "greetings-positive",
+    "sentence": "Whats new with you?"
+  },
+  {
+    "dep": "prt",
+    "words": [
+      "whats",
+      "up"
+    ],
+    "sentClass": "greetings-positive",
+    "sentence": "whats up?"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "hey"
+    ],
+    "sentClass": "greetings-negetive",
+    "sentence": "Hey"
+  },
+  {
+    "dep": "prep",
+    "words": [
+      "whats",
+      "with"
+    ],
+    "sentClass": "greetings-negetive",
+    "sentence": "whats up with you."
+  },
+  {
+    "dep": "pobj",
+    "words": [
+      "at",
+      "life"
+    ],
+    "sentClass": "greetings-nutral",
+    "sentence": "I want to get better at life."
+  },
+  {
+    "dep": "aux",
+    "words": [
+      "know",
+      "to"
+    ],
+    "sentClass": "greetings-nutral",
+    "sentence": "I want to know how to fix my life."
+  },
+  {
+    "dep": "aux",
+    "words": [
+      "fix",
+      "to"
+    ],
+    "sentClass": "greetings-nutral",
+    "sentence": "I want to know how to fix my life."
+  },
+  {
+    "dep": "aux",
+    "words": [
+      "relax",
+      "to"
+    ],
+    "sentClass": "getting-to-know-you-positive",
+    "sentence": "What do you do to relax?"
+  },
+  {
+    "dep": "pobj",
+    "words": [
+      "for",
+      "fun"
+    ],
+    "sentClass": "getting-to-know-you-positive",
+    "sentence": "What do you do for fun?"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "had",
+      "wish"
+    ],
+    "sentClass": "getting-to-know-you-positive",
+    "sentence": "If you had one wish what would it be."
+  },
+  {
+    "dep": "root",
+    "words": [
+      "crazy"
+    ],
+    "sentClass": "getting-to-know-you-negetive",
+    "sentence": "Thats crazy."
+  },
+  {
+    "dep": "advmod",
+    "words": [
+      "make",
+      "still"
+    ],
+    "sentClass": "getting-to-know-you-negetive",
+    "sentence": "do you you think I can still make a better life?"
+  },
+  {
+    "dep": "advmod",
+    "words": [
+      "feel",
+      "why"
+    ],
+    "sentClass": "getting-to-know-you-negetive",
+    "sentence": "Why do I feel so alone?"
+  },
+  {
+    "dep": "advmod",
+    "words": [
+      "feel",
+      "so"
+    ],
+    "sentClass": "getting-to-know-you-negetive",
+    "sentence": "Why do I feel so alone?"
+  },
+  {
+    "dep": "advmod",
+    "words": [
+      "feel",
+      "alone"
+    ],
+    "sentClass": "getting-to-know-you-negetive",
+    "sentence": "Why do I feel so alone?"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "feel",
+      "i"
+    ],
+    "sentClass": "getting-to-know-you-nutral",
+    "sentence": "I feel like I am getting better."
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "getting",
+      "i"
+    ],
+    "sentClass": "getting-to-know-you-nutral",
+    "sentence": "I feel like I am getting better."
+  },
+  {
+    "dep": "pobj",
+    "words": [
+      "about",
+      "future"
+    ],
+    "sentClass": "getting-to-know-you-nutral",
+    "sentence": "I want to know more about my future."
+  },
+  {
+    "dep": "amod",
+    "words": [
+      "life",
+      "better"
+    ],
+    "sentClass": "getting-to-know-you-nutral",
+    "sentence": "I want a better life."
+  },
+  {
+    "dep": "root",
+    "words": [
+      "no"
+    ],
+    "sentClass": "Negetory",
+    "sentence": "No"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "yes"
+    ],
+    "sentClass": "Affirmative",
+    "sentence": "Yes"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "tell",
+      "them"
+    ],
+    "sentClass": "self-awareness",
+    "sentence": "Tell them what you are"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "work"
+    ],
+    "sentClass": "self-awareness",
+    "sentence": "How does it work"
+  },
+  {
+    "dep": "dep",
+    "words": [
+      "tell",
+      "think"
+    ],
+    "sentClass": "self-awareness",
+    "sentence": "Tell them how you think"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "have",
+      "feelings"
+    ],
+    "sentClass": "self-awareness",
+    "sentence": "Does it have feelings"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "know",
+      "you"
+    ],
+    "sentClass": "discourse-know",
+    "sentence": "what do you know about"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "good"
+    ],
+    "sentClass": "discourse-positive",
+    "sentence": "is good"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "great"
+    ],
+    "sentClass": "discourse-positive",
+    "sentence": "is great"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "fun"
+    ],
+    "sentClass": "discourse-positive",
+    "sentence": "is fun"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "like"
+    ],
+    "sentClass": "discourse-positive",
+    "sentence": "I like"
+  },
+  {
+    "dep": "prep",
+    "words": [
+      "do",
+      "like"
+    ],
+    "sentClass": "discourse-positive",
+    "sentence": "do you like apples"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "bad"
+    ],
+    "sentClass": "discourse-negetive",
+    "sentence": "is bad"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "terrible"
+    ],
+    "sentClass": "discourse-negetive",
+    "sentence": "is is terrible"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "dislike"
+    ],
+    "sentClass": "discourse-negetive",
+    "sentence": "dislike"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "boring"
+    ],
+    "sentClass": "discourse-negetive",
+    "sentence": "is boring"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "take",
+      "order"
+    ],
+    "sentClass": "discourse-questions",
+    "sentence": "Can I take your order."
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "get",
+      "you"
+    ],
+    "sentClass": "discourse-questions",
+    "sentence": "What can I get you."
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "see",
+      "that"
+    ],
+    "sentClass": "discourse-questions",
+    "sentence": "Did you see that."
+  },
+  {
+    "dep": "root",
+    "words": [
+      "oh"
+    ],
+    "sentClass": "discourse-questions",
+    "sentence": "Oh my gosh"
+  },
+  {
+    "dep": "dep",
+    "words": [
+      "guess",
+      "what"
+    ],
+    "sentClass": "discourse-questions",
+    "sentence": "Guess what!"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "stop"
+    ],
+    "sentClass": "discourse-statements",
+    "sentence": "stop"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "quiet"
+    ],
+    "sentClass": "discourse-adjectives-positive",
+    "sentence": "is quiet"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "helpful"
+    ],
+    "sentClass": "discourse-adjectives-positive",
+    "sentence": "is helpful"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "nice"
+    ],
+    "sentClass": "discourse-adjectives-positive",
+    "sentence": "is nice"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "loud"
+    ],
+    "sentClass": "discourse-adjectives-negetive",
+    "sentence": "is loud"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "stupid"
+    ],
+    "sentClass": "discourse-adjectives-negetive",
+    "sentence": "is stupid"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "hurtful"
+    ],
+    "sentClass": "discourse-adjectives-negetive",
+    "sentence": "is hurtful"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "angry"
+    ],
+    "sentClass": "discourse-adjectives-negetive",
+    "sentence": "is angry"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "mean"
+    ],
+    "sentClass": "discourse-adjectives-negetive",
+    "sentence": "is mean"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "fast"
+    ],
+    "sentClass": "discourse-adjectives",
+    "sentence": "is fast"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "slow"
+    ],
+    "sentClass": "discourse-adjectives",
+    "sentence": "is slow"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "strong"
+    ],
+    "sentClass": "discourse-adjectives",
+    "sentence": "is strong"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "person"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a person"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "man"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a man"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "woman"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a woman"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "person"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a person"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "man"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a man"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "woman"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a woman"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "cup"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a cup"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "glass"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a glass"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "lighter"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a lighter"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "cup"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a cup"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "glass"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a glass"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "lighter"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "a lighter"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "waves"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "The waves"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "trees"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "The trees"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "sand"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "The sand"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "wind"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "The wind"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "trees"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "The trees"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "sand"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "The sand"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "wind"
+    ],
+    "sentClass": "discourse-nouns",
+    "sentence": "The wind"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "chatbot"
+    ],
+    "sentClass": "discourse-PropNouns",
+    "sentence": "My chatbot"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "chatbot"
+    ],
+    "sentClass": "discourse-PropNouns",
+    "sentence": "My chatbot"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "project"
+    ],
+    "sentClass": "discourse-PropNouns",
+    "sentence": "This project"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "projects"
+    ],
+    "sentClass": "discourse-PropNouns",
+    "sentence": "My projects"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "project"
+    ],
+    "sentClass": "discourse-PropNouns",
+    "sentence": "This project"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "projects"
+    ],
+    "sentClass": "discourse-PropNouns",
+    "sentence": "My projects"
+  },
+  {
+    "dep": "nsubj",
+    "words": [
+      "*",
+      "ideas"
+    ],
+    "sentClass": "discourse-PropNouns",
+    "sentence": "Your ideas"
+  },
+  {
+    "dep": "dobj",
+    "words": [
+      "*",
+      "ideas"
+    ],
+    "sentClass": "discourse-PropNouns",
+    "sentence": "Your ideas"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "gave"
+    ],
+    "sentClass": "discourse-verbs-positive",
+    "sentence": "gave"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "helped"
+    ],
+    "sentClass": "discourse-verbs-positive",
+    "sentence": "helped"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "told"
+    ],
+    "sentClass": "discourse-verbs-positive",
+    "sentence": "told"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "shoved"
+    ],
+    "sentClass": "discourse-verbs-negetive",
+    "sentence": "shoved"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "pushed"
+    ],
+    "sentClass": "discourse-verbs-negetive",
+    "sentence": "pushed"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "broke"
+    ],
+    "sentClass": "discourse-verbs-negetive",
+    "sentence": "broke"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "took"
+    ],
+    "sentClass": "discourse-verbs-negetive",
+    "sentence": "took"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "stole"
+    ],
+    "sentClass": "discourse-verbs-negetive",
+    "sentence": "stole"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "called"
+    ],
+    "sentClass": "discourse-verbs",
+    "sentence": "called"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "jumped"
+    ],
+    "sentClass": "discourse-verbs",
+    "sentence": "jumped"
+  },
+  {
+    "dep": "root",
+    "words": [
+      "ran"
+    ],
+    "sentClass": "discourse-verbs",
+    "sentence": "ran"
+  }
+]

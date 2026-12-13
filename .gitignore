@@ -3,3 +3,5 @@ piper/
 .venv/
 .env
 reply-*.wav
+whisper/
+listen-*.wav

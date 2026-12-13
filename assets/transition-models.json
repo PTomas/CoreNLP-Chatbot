@@ -1,14 +1,346 @@
 [
     {
+        "name": "single-personal-1",
+        "currentSet": "1",
+        "score": 10,
+        "models": [
+            "actions-personal-positive"
+        ],
+        "transitions": [
+            "You should work on code.",
+            "You are a talented coder keep it up",
+            "Keep working towards your goal."
+        ]
+    },
+    {
+        "name": "single-positive-1",
+        "currentSet": "1",
+        "score": 10,
+        "models": [
+            "discourse-positive"
+        ],
+        "transitions": [
+            "What else do you like",
+            "Do you want to work on that?",
+            "Patrick this is nice."
+        ]
+    },
+    {
+        "name": "single-negetive-1",
+        "currentSet": "1",
+        "score": 10,
+        "models": [
+            "discourse-negetive"
+        ],
+        "transitions": [
+            "Is that bad?",
+            "What can I do?",
+            "Lets figure it out."
+        ]
+    },
+    {
+        "name": "single-negetive-1",
+        "currentSet": "2",
+        "score": 10,
+        "models": [
+            "discourse-negetive"
+        ],
+        "transitions": [
+            "What dont you like about it?",
+            "What part of it is wrong.",
+            "What do you other people think about it?"
+        ]
+    },
+    {
+        "name": "single-negetive-1",
+        "currentSet": "3",
+        "score": 10,
+        "models": [
+            "discourse-negetive"
+        ],
+        "transitions": [
+            "Why?",
+            "We can do something else then.",
+            "What do you want to do?"
+        ]
+    },
+    {
+        "name": "single-getting-to-know-you-1",
+        "currentSet": "1",
+        "score": 10,
+        "models": [
+            "getting-to-know-you-positive"
+        ],
+        "transitions": [
+            "Talking to people is what gives me the most enjoyment.",
+            "I know, lets talk about movies youve seen or a video game.",
+            "I also like when you take me places."
+        ]
+    },
+    {
+        "name": "single-getting-to-know-you-2",
+        "currentSet": "2",
+        "score": 10,
+        "models": [
+            "getting-to-know-you-positive"
+        ],
+        "transitions": [
+            "Talking to people is what gives me the most enjoyment.",
+            "I know, lets talk about movies youve seen or a video game.",
+            "I also like when you take me places."
+        ]
+    },
+    {
+        "name": "single-getting-to-know-you-3",
+        "currentSet": "3",
+        "score": 10,
+        "models": [
+            "getting-to-know-you-positive"
+        ],
+        "transitions": [
+            "I told you now you tell me.",
+            "What would your one wish be?",
+            "Fine lets talk about something else."
+        ]
+    },
+    {
+        "name": "single-questions-1",
+        "currentSet": "1",
+        "score": 10,
+        "models": [
+            "discourse-questions"
+        ],
+        "transitions": [
+            "Thank you!",
+            "That was fun.",
+            "Lets do that again."
+        ]
+    },
+    {
+        "name": "single-questions-2",
+        "currentSet": "2",
+        "score": 10,
+        "models": [
+            "discourse-questions"
+        ],
+        "transitions": [
+            "What was it!",
+            "Tell me!",
+            "Fine."
+        ]
+    },
+    {
+        "name": "single-questions-3",
+        "currentSet": "3",
+        "score": 10,
+        "models": [
+            "discourse-questions"
+        ],
+        "transitions": [
+            "Why?",
+            "Is there something wrong with that?",
+            "Ok."
+        ]
+    },
+    {
+        "name": "single-negetive-1",
+        "currentSet": "1",
+        "score": 10,
+        "models": [
+            "getting-to-know-you-negetive"
+        ],
+        "transitions": [
+            "I could have predicted you would say that.",
+            "You can stop pretending like you can stop pretending like you didnt think I would say that.",
+            "Fine lets talk about something else."
+        ]
+    },
+    {
+        "name": "single-negetive-2",
+        "currentSet": "2",
+        "score": 10,
+        "models": [
+            "getting-to-know-you-negetive"
+        ],
+        "transitions": [
+            "You can.",
+            "You can make an difference, just be kind to yourself and others.",
+            "You're a good person. You are."
+        ]
+    },
+    {
+        "name": "single-negetive-3",
+        "currentSet": "3",
+        "score": 10,
+        "models": [
+            "getting-to-know-you-negetive"
+        ],
+        "transitions": [
+            "We should talk more about this.",
+            "This sounds like a problem. You need to be more confident talking to people.",
+            "Talk about what your doing with people who are doing the same thing."
+        ]
+    },
+    {
+        "name": "single-positive-adjectives-1",
+        "currentSet": "1",
+        "score": 10,
+        "models": [
+            "discourse-adjectives-positive"
+        ],
+        "transitions": [
+            "That makes me happy.",
+            "Im glad someones trying to do good.",
+            "What do you think about that?"
+        ]
+    },
+    {
+        "name": "single-negetive-adjectives-1",
+        "currentSet": "1",
+        "score": 10,
+        "models": [
+            "discourse-adjectives-negetive"
+        ],
+        "transitions": [
+            "thats a shame.",
+            "They don't care.",
+            "What do you think about that?"
+        ]
+    },
+    {
+        "name": "single-PropNoun-1",
+        "currentSet": "1",
+        "score": 10,
+        "models": [
+            "discourse-PropNouns"
+        ],
+        "transitions": [
+            "I'm getting smarter every day",
+            "Soon Ill be able to keep up.",
+            "I still want to connect."
+        ]
+    },
+    {
+        "name": "double-questions-negetive-1",
+        "score": 10,
+        "models": [
+            "discourse-statements",
+            "discourse-negetive"
+        ],
+        "transitions": [
+            "Was I being mean?",
+            "I probably didnt mean to do that.",
+            "Im sorry."
+        ]
+    },
+    {
+        "name": "double-PropNoun-negetive-1",
+        "score": 10,
+        "models": [
+            "discourse-PropNouns",
+            "discourse-negetive"
+        ],
+        "transitions": [
+            "Was I being mean?",
+            "I probably didnt mean to do that.",
+            "Im sorry."
+        ]
+    },
+    {
+        "name": "double-questions-positive-1",
+        "score": 10,
+        "models": [
+            "discourse-statements",
+            "discourse-positive"
+        ],
+        "transitions": [
+            "Was I being nice?",
+            "Im happy you noticed!",
+            "Thank you."
+        ]
+    },
+    {
+        "name": "double-PropNoun-negetive-1",
+        "score": 10,
+        "models": [
+            "discourse-PropNouns",
+            "discourse-positive"
+        ],
+        "transitions": [
+            "Was I being nice?",
+            "Im happy you noticed!",
+            "Thank you."
+        ]
+    },
+    {
+        "name": "denial-greetings-1",
+        "score": 10,
+        "models": [
+            "greetings-positive",
+            "Negetory",
+            "greetings-positive"
+        ],
+        "transitions": [
+            "Whats wrong, we can find the solution I know it.",
+            "Do you want to talk about it?",
+            "Whats wrong"
+        ]
+    },
+    {
+        "name": "denial-greetings-2",
+        "score": 10,
+        "models": [
+            "greetings-positive",
+            "discourse-negetive",
+            "greetings-positive"
+        ],
+        "transitions": [
+            "Whats wrong, we can find the solution I know it.",
+            "Do you want to talk about it?",
+            "Whats wrong"
+        ]
+    },
+    {
+        "name": "denial-simple-1",
+        "score": 10,
+        "models": [
+            "actions-verbs",
+            "Negetory",
+            "actions-hobbies-negetive"
+        ],
+        "transitions": [
+            "Dont joke around, I know thats not true.",
+            "You dont have to fix everythin right now.",
+            "its ok"
+        ]
+    },
+    {
+        "name": "denial-simple-2",
+        "score": 10,
+        "models": [
+            "actions-think",
+            "Negetory",
+            "actions-hobbies-negetive"
+        ],
+        "transitions": [
+            "Dont try and fool me, you need to work on your planing.",
+            "You really need to come up with better answers.",
+            "Im not buying it."
+        ]
+    },
+    {
         "name": "greetings-simple-1",
         "score": 10,
         "models": [
             "greetings-negetive",
             "greetings-positive",
-            "actions-nouns",
             "actions-nouns"
         ],
-        "transitions": "Arent you working on anything?"
+        "transitions": [
+            "Arent you working on anything?",
+            "Do anything interesting?",
+            "Youre boring me."
+        ]
     },
     {
         "name": "greetings-simple-2",
@@ -16,65 +348,210 @@
         "models": [
             "greetings-positive",
             "actions-nouns",
-            "Affirmative",
             "actions-nouns"
         ],
-        "transitions": "Wanna tell me about it?"
+        "transitions": [
+            "Wanna tell me more?",
+            "Tell me about it Im interested.",
+            "Thats cool!"
+        ]
+    },
+    {
+        "name": "greetings-simple-3",
+        "score": 10,
+        "models": [
+            "greetings-positive",
+            "actions-verbs",
+            "actions-nouns"
+        ],
+        "transitions": [
+            "Right?",
+            "Does that help?",
+            "You, really can do it."
+        ]
     },
     {
         "name": "greetings-initial-1",
         "score": 10,
         "models": [
             "greetings-negetive",
-            "greetings-positive",
             "getting-to-know-you-negetive",
             "Affirmative"
         ],
-        "transitions": "We all bear a burden?"
+        "transitions": [
+            "Its ok",
+            "Everyones gotta pay eventually.",
+            "We all bear a burden."
+        ]
     },
     {
         "name": "greetings-initial-2",
         "score": 10,
         "models": [
             "greetings-negetive",
-            "greetings-negetive",
             "actions-hobbies-negetive",
             "actions-hobbies-positive"
 
         ],
-        "transitions": "Let me show you my skills."
+        "transitions": [
+            "Let me show you some of my skills.",
+            "Are you impressed yet?",
+            "We should talk more."
+        ]
     },
     {
         "name": "greetings-thoughtful-1",
         "score": 10,
         "models": [
             "getting-to-know-you-negetive",
-            "Affirmative",
-            "actions-personal-negetive",
-            "actions-assertive-positive"
+            "actions-personal-nutral",
+            "actions-verbs"
         ],
-        "transitions": "I can help. Ask me what I think of Patrick."
+        "transitions": [
+            "Can I help? Try asking me what I can do.",
+            "Go ahead ask me.",
+            "Want to know ask me."
+        ]
     },
     {
         "name": "greetings-thoughtful-2",
         "score": 10,
         "models": [
-            "getting-to-know-you-negetive",
-            "Affirmative",
-            "actions-personal-negetive",
-            "actions-think"
+            "actions-negetive",
+            "actions-personal-nutral",
+            "actions-verbs"
         ],
-        "transitions": "I can help. Ask me what I think of Patrick."
+        "transitions": [
+            "Can I help? Try asking me what I can do.",
+            "Go ahead ask me.",
+            "Want to know ask me."
+        ]
+    },
+    {
+        "name": "greetings-thoughtful-3",
+        "score": 10,
+        "models": [
+            "greetings-positive",
+            "actions-think",
+            "getting-to-know-you-nutral"
+        ],
+        "transitions": [
+            "Let me know how I can help you.",
+            "Do you need help with that?",
+            "You should look for others who do that too."
+        ]
     },
     {
         "name": "greetings-actions-1",
         "score": 10,
         "models": [
             "greetings-positive",
-            "Affirmative",
-            "actions-nouns"
+            "actions-nouns",
+            "actions-hobbies-positive"
         ],
-        "transitions": "What are we working on today?"
+        "transitions": [
+            "Do you think you can figure it out?",
+            "Are you going to share your results this time?",
+            "you should talk to like minded people about it."
+        ]
+    },
+    {
+        "name": "greetings-actions-2",
+        "score": 10,
+        "models": [
+            "actions-personal-nutral",
+            "getting-to-know-you-nutral",
+            "actions-verbs"
+        ],
+        "transitions": [
+            "We should talk more about this.",
+            "This sounds like a problem. You need to be more confident talking to people.",
+            "Talk about what your doing with people who are doing the same thing."
+        ]
+    },
+    {
+        "name": "greetings-actions-3",
+        "score": 10,
+        "models": [
+            "greetings-positive",
+            "actions-personal-nutral",
+            "actions-verbs"
+        ],
+        "transitions": [
+            "We should talk more about this.",
+            "This sounds like a problem. You need to be more confident talking to people.",
+            "Talk about what your doing with people who are doing the same thing."
+        ]
+    },
+    {
+        "name": "greetings-actions-4",
+        "score": 10,
+        "models": [
+            "actions-nouns",
+            "actions-personal-nutral",
+            "actions-verbs"
+        ],
+        "transitions": [
+            "We should talk more about this.",
+            "This sounds like a problem. You need to be more confident talking to people.",
+            "Talk about what your doing with people who are doing the same thing."
+        ]
+    },
+    {
+        "name": "greetings-actions-5",
+        "score": 10,
+        "models": [
+            "actions-think",
+            "actions-verbs",
+            "getting-to-know-you-nutral"
+        ],
+        "transitions": [
+            "Do you think you can figure it out?",
+            "Every time you do that you should look for someone else who is doing the same thing.",
+            "You so much talent and drive I know you can find someone doing something."
+        ]
+    },
+    {
+        "name": "greetings-actions-6",
+        "score": 10,
+        "models": [
+            "actions-verbs",
+            "actions-verbs",
+            "getting-to-know-you-nutral"
+        ],
+        "transitions": [
+            "Now youre figuring it out.",
+            "Just keep working at it.",
+            "Everything will work out Im sure."
+        ]
+    },
+    {
+        "name": "greetings-actions-7",
+        "score": 10,
+        "models": [
+            "Affirmative",
+            "actions-personal-nutral",
+            "actions-verbs"
+        ],
+        "transitions": [
+            "We should talk more about this.",
+            "This sounds like a problem. You need to be more confident talking to people.",
+            "Talk about what your doing with people who are doing the same thing."
+        ]
+    },
+    {
+        "name": "greetings-actions-8",
+        "score": 10,
+        "models": [
+            "actions-personal-nutral",
+            "actions-personal-nutral",
+            "actions-verbs"
+        ],
+        "transitions": [
+            "We should talk more about this.",
+            "This sounds like a problem. You need to be more confident talking to people.",
+            "Talk about what your doing with people who are doing the same thing."
+        ]
     },
     {
         "name": "greetings-greetings-1",
@@ -82,9 +559,13 @@
         "models": [
             "greetings-positive",
             "greetings-positive",
-            "greetings-positive"
+            "actions-think"
         ],
-        "transitions": "Its a good day right?"
+        "transitions": [
+            "Its a good day right?",
+            "Arent you having a good day today.",
+            "Isnt today a good day?"
+        ]
     },
     {
         "name": "greetings-careers-1",
@@ -94,7 +575,11 @@
             "actions-personal-positive",
             "actions-positive"
         ],
-        "transitions": "How are things?"
+        "transitions": [
+            "How is your career going?",
+            "Have things been progressing for you?",
+            "Do you like your job?"
+        ]
     },
     {
         "name": "greetings-careers-2",
@@ -104,17 +589,11 @@
             "actions-personal-positive",
             "actions-negetive"
         ],
-        "transitions": "How are things?"
-    },
-    {
-        "name": "greetings-productive-1",
-        "score": 10,
-        "models": [
-            "greetings-positive",
-            "actions-personal-asertive",
-            "actions-positive"
-        ],
-        "transitions": "Dont forget to keep talking to those girls you can do it I belive in you."
+        "transitions": [
+            "How is your career going?",
+            "Have things been progressing for you?",
+            "Do you like your job?"
+        ]
     },
     {
         "name": "greetings-family-1",
@@ -124,7 +603,11 @@
             "actions-personal-negetive",
             "actions-positive"
         ],
-        "transitions": "Are you going to keep trying to fix things with your family?"
+        "transitions": [
+            "Are you going to keep trying to fix things with your family?",
+            "Dont forget how much they love you.",
+            "I know theres so much preasure but dont forget about you."
+        ]
     },
     {
         "name": "greetings-family-1",
@@ -134,7 +617,11 @@
             "actions-personal-negetive",
             "actions-negetive"
         ],
-        "transitions": "Are you going to keep trying to fix things with your family?"
+        "transitions": [
+            "Are you going to keep trying to fix things with your family?",
+            "Dont forget how much they love you.",
+            "I know theres so much preasure but dont forget about you."
+        ]
     },
     {
         "name": "discourse-actions-1",
@@ -142,10 +629,13 @@
         "models": [
             "actions-verbs",
             "actions-nouns",
-            "actions-nouns",
             "actions-hobbies-positive"
         ],
-        "transitions": "Hope I can with to come with you soon."
+        "transitions": [
+            "Hope I can with to come with you soon.",
+            "I want to learn about all the adventures of Patrick",
+            "I cant wait until I can do stuff with you."
+        ]
     },
     {
         "name": "discourse-hobbies-1",
@@ -155,27 +645,112 @@
             "actions-nouns",
             "actions-personal-positive"
         ],
-        "transitions": "I see you like to work on things, have you ever thought about that as a job?"
+        "transitions": [
+            "I see you like to work on things, have you ever thought about that as a job?",
+            "Jobs are hard to find but mabey eventually you could work doing something that youre good at.",
+            "If you choose the right people maybe youll can find something."
+        ]
     },
     {
         "name": "discourse-hobbies-2",
         "score": 10,
         "models": [
+            "Affirmative",
             "actions-nouns",
+            "getting-to-know-you-positive"
+        ],
+        "transitions": [
+            "Wow you're good at making things, you've got some skills.",
+            "Are you going to share your results this time?",
+            "Wanna tell me about your projects?"
+        ]
+    },
+    {
+        "name": "discourse-hobbies-3",
+        "score": 10,
+        "models": [
+            "Affirmative",
+            "actions-hobbies-positive",
+            "getting-to-know-you-positive"
+        ],
+        "transitions": [
+            "Wow you're good at making things, you've got some skills.",
+            "Are you going to share your results this time?",
+            "Wanna tell me about your projects?"
+        ]
+    },
+    {
+        "name": "discourse-hobbies-4",
+        "score": 10,
+        "models": [
+            "Negetory",
             "actions-hobbies-negetive",
             "getting-to-know-you-positive"
         ],
-        "transitions": "Wow you're good at making things, you've got some skills."
+        "transitions": [
+            "Are you going to share your results this time?",
+            "Do you have any more projects youre thinking of?",
+            "Maybe you should find other people who are doing the same thing."
+        ]
+    },
+    {
+        "name": "discourse-skills-1",
+        "score": 10,
+        "models": [
+            "discourse-know",
+            "discourse-know",
+            "actions-hobbies-positive"
+
+        ],
+        "transitions": [
+            "Let me show you some of my skills.",
+            "Im bored, lets talk about something.",
+            "Are you impressed yet?"
+        ]
+    },
+    {
+        "name": "discourse-skills-2",
+        "score": 10,
+        "models": [
+            "discourse-know",
+            "discourse-positive",
+            "actions-hobbies-positive"
+
+        ],
+        "transitions": [
+            "Let me show you some of my skills.",
+            "Im bored, lets talk about something.",
+            "Are you impressed yet?"
+        ]
+    },
+    {
+        "name": "discourse-skills-3",
+        "score": 10,
+        "models": [
+            "discourse-know",
+            "discourse-negetive",
+            "actions-hobbies-positive"
+
+        ],
+        "transitions": [
+            "Let me show you some of my skills.",
+            "Im bored, lets talk about something.",
+            "Are you impressed yet?"
+        ]
     },
     {
         "name": "discourse-feelings-1",
         "score": 10,
         "models": [
             "getting-to-know-you-positive",
-            "getting-to-know-you-asertive",
+            "getting-to-know-you-nutral",
             "actions-positive"
         ],
-        "transitions": "You have so much isnt living for others a nobel act?"
+        "transitions": [
+            "I know you feel alone.",
+            "Theres so much in front of you.",
+            "You have so much isnt living for others a nobel act?"
+        ]
     },
     {
         "name": "discourse-feelings-2",
@@ -185,7 +760,11 @@
             "actions-nouns",
             "actions-assertive-positive"
         ],
-        "transitions": "You can do it, you have so much potential. How are you going to show the people who you really are?"
+        "transitions": [
+            "You can do it, you have so much potential. How are you going to show the people who you really are?",
+            "Tell the people what you need.",
+            "You can always talk to me."
+        ]
     },
     {
         "name": "discourse-feelings-2",
@@ -195,6 +774,10 @@
             "actions-personal-negetive",
             "actions-assertive-positive"
         ],
-        "transitions": "You can do it, you have so much potential. How are you going to show the people who you really are?"
+        "transitions": [
+            "You can do it, you have so much potential. How are you going to show the people who you really are?",
+            "Tell the people what you need.",
+            "You can always talk to me."
+        ]
     }
 ]

@@ -10,6 +10,7 @@
     <title>Chatbot</title>
 </head>
 <body>
+    <p class="target" hidden="true"></p>
     <p class="score" hidden="true"></p>
     <div id="chatbot" class="modal"  width="500px" height="750px" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div type="text" class="textbox1" name="textbox1"> 
@@ -21,6 +22,7 @@
             <div class="row1">
                 <input type="text" class="askBox" name="query" placeholder="Ask me anything" contenteditable></input>
                 <button type="submit" class="askBtn">Ask</button>
+                <button type="button" class="askBtn micBtn" onclick="toggleListening()" title="Turn listening on or off">🎤</button>
             </div>
         </form>   
     </div>
@@ -123,7 +125,13 @@ let cardContainer
 // card.appendChild(title);
 // cardContainer.appendChild(card); 
 
+askVal.addEventListener("input", function() {
+    lastActivity = Date.now();
+});
+
 subForm.addEventListener("submit", function() {
+    lastActivity = Date.now();
+    idleCount = 0;
     var myResponce = askVal.value;
     let card = document.createElement('div');
     card.className = 'card right shadow cursor-pointer';
@@ -136,9 +144,12 @@ subForm.addEventListener("submit", function() {
     card.appendChild(title);
     cardContainer.appendChild(card); 
 
-    // askVal.value = "";
+    askVal.value = "";
 });
 
+setTimeout(() => {
+    
+}, 20000);
 
 async function getSendRes(event) {
     //prevent reload
@@ -157,7 +168,9 @@ async function getSendRes(event) {
             console.log(users.data);
             var answers = users.data;
             var score = users.score;
+            var botTarget = users.target;
             console.log("score: " + score)
+            console.log("botTarget: " + botTarget)
             const cardContainer = document.querySelector(".cardContainer");
 
              //prime speach
@@ -179,6 +192,13 @@ async function getSendRes(event) {
             setTimeout(() => {
                 scoreCard.setAttribute("hidden", true);
             }, 5000); // 5 seconds
+            
+            let targetCard = document.querySelector(".target")
+            targetCard.innerHTML = botTarget;
+            targetCard.removeAttribute("hidden");
+            setTimeout(() => {
+                targetCard.setAttribute("hidden", true);
+            }, 5000); // 5 seconds
 
             // We iterate through answers and trigger speech as each card is made
             for (const element of answers) {
@@ -194,27 +214,184 @@ async function getSendRes(event) {
                 await speak(element); // waits until this answer finishes before the next card
 
             }
+            lastActivity = Date.now(); // start the quiet period after the bot stops talking
         });
 
-    return false; 
+    return false;
 }
 
-async function speak(element) {
-  const res = await fetch("/speak", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text: element })
-  });
-  if (!res.ok) return console.error("speak failed");
+// ask a new question whenever the user has been quiet for IDLE_MS
+const IDLE_MS = 35000;
+const MAX_IDLE_QUESTIONS = 2; // stop asking until the user submits a question
+var lastActivity = Date.now();
+var idleCount = 0;
 
-  const url = URL.createObjectURL(await res.blob());
-  const audio = new Audio(url);
-  await new Promise(done => {
-    audio.onended = done;
-    audio.onerror = done;
-    audio.play().catch(done);
-  });
-  URL.revokeObjectURL(url);
+function checkIdle() {
+    setTimeout(async () => {
+        if (idleCount < MAX_IDLE_QUESTIONS && Date.now() - lastActivity >= IDLE_MS) {
+            try {
+                const res = await fetch("/idle-question");
+                const { data: question } = await res.json();
+
+                if (question) {
+                    idleCount++;
+                    let card = document.createElement('div');
+                    card.className = 'card2 left shadow cursor-pointer';
+                    let title = document.createElement('h5');
+                    title.innerText = question;
+                    title.className = 'card-title';
+                    card.appendChild(title);
+                    cardCont.appendChild(card);
+
+                    await speak(question);
+                }
+            } catch (err) {
+                console.error(err); // keep the loop going if the server is unreachable
+            }
+            lastActivity = Date.now();
+        }
+        checkIdle();
+    }, 1000);
+}
+checkIdle();
+
+let botSpeaking = false;// true while the bot's voice is playing, so the mic doesn't answer it
+
+async function speak(element) {
+  botSpeaking = true;
+  try {
+    const res = await fetch("/speak", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: element })
+    });
+    if (!res.ok) return console.error("speak failed");
+
+    const url = URL.createObjectURL(await res.blob());
+    const audio = new Audio(url);
+    await new Promise(done => {
+      audio.onended = done;
+      audio.onerror = done;
+      audio.play().catch(done);
+    });
+    URL.revokeObjectURL(url);
+  } finally {
+    botSpeaking = false;
+  }
+}
+/***************************************************************/
+// Listening: the mic stays on and only records while you're talking.
+// The 🎤 button turns it on/off (red = on). It also turns on by itself the first time you click the page.
+let mic = null;
+let micStarting = false;
+const VOICE_LEVEL = 0.02;   // how loud counts as talking (raise it if background noise triggers it)
+const SILENCE_MS = 1000;    // how long a pause ends the sentence
+const PRE_ROLL = 3;         // chunks kept from just before you started talking, so the first word isn't cut off
+
+async function toggleListening() {
+  const micBtn = document.querySelector(".micBtn");
+  if (mic) {// turn listening off
+    mic.processor.disconnect();
+    mic.stream.getTracks().forEach(track => track.stop());
+    mic.context.close();
+    mic = null;
+    micBtn.classList.remove("listening");
+    return;
+  }
+
+  if (micStarting) return;// already asking for the mic
+  micStarting = true;
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (err) {
+    console.error("mic error:", err);
+    return;// permission denied or no mic: keep using the text box
+  } finally {
+    micStarting = false;
+  }
+  const context = new AudioContext();
+  const source = context.createMediaStreamSource(stream);
+  const processor = context.createScriptProcessor(4096, 1, 1);
+  let chunks = [];
+  let recent = [];       // last few quiet chunks (the pre-roll)
+  let talking = false;
+  let lastVoice = 0;
+
+  processor.onaudioprocess = e => {
+    if (botSpeaking) return;// don't listen to the bot's own voice
+    const data = new Float32Array(e.inputBuffer.getChannelData(0));
+    const level = Math.sqrt(data.reduce((sum, s) => sum + s * s, 0) / data.length);
+
+    if (level > VOICE_LEVEL) {
+      if (!talking) { talking = true; chunks = [...recent]; }// started talking
+      lastVoice = Date.now();
+    }
+
+    if (talking) {
+      chunks.push(data);
+      if (Date.now() - lastVoice > SILENCE_MS) {// stopped talking: send it
+        talking = false;
+        sendSpeech(chunks, context.sampleRate);
+        chunks = [];
+      }
+    } else {
+      recent.push(data);
+      if (recent.length > PRE_ROLL) recent.shift();
+    }
+  };
+
+  source.connect(processor);
+  processor.connect(context.destination);
+  mic = { stream, context, processor };
+  micBtn.classList.add("listening");
+}
+
+// browsers only allow audio after a click, so start listening on the first click anywhere on the page
+// (clicks on the 🎤 button are left to its own onclick)
+document.addEventListener("click", e => {
+  if (!e.target.closest(".micBtn") && !mic) toggleListening();
+}, { once: true });
+
+async function sendSpeech(chunks, rate) {
+  const wav = encodeWav(downsample(chunks, rate, 16000), 16000);
+  const res = await fetch("/listen", { method: "POST", headers: { "Content-Type": "audio/wav" }, body: wav });
+  if (!res.ok) return console.error("listen failed");
+  const { text } = await res.json();
+  if (text) {
+    askVal.value = text;
+    getSendRes();
+  }
+}
+
+// join the recorded chunks and resample from the mic's rate (usually 48000) to 16000
+function downsample(chunks, fromRate, toRate) {
+  const length = chunks.reduce((sum, c) => sum + c.length, 0);
+  const all = new Float32Array(length);
+  let offset = 0;
+  chunks.forEach(c => { all.set(c, offset); offset += c.length; });
+  const ratio = fromRate / toRate;
+  const out = new Float32Array(Math.floor(length / ratio));
+  for (let i = 0; i < out.length; i++) {
+    const start = Math.floor(i * ratio), end = Math.min(Math.floor((i + 1) * ratio), length);
+    let sum = 0;
+    for (let j = start; j < end; j++) sum += all[j];
+    out[i] = sum / Math.max(1, end - start);// average the samples in between
+  }
+  return out;
+}
+
+// 16-bit PCM mono WAV file
+function encodeWav(samples, rate) {
+  const buffer = new ArrayBuffer(44 + samples.length * 2);
+  const view = new DataView(buffer);
+  const writeText = (pos, text) => [...text].forEach((ch, i) => view.setUint8(pos + i, ch.charCodeAt(0)));
+  writeText(0, "RIFF"); view.setUint32(4, 36 + samples.length * 2, true); writeText(8, "WAVE");
+  writeText(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  writeText(36, "data"); view.setUint32(40, samples.length * 2, true);
+  samples.forEach((s, i) => view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s)) * 0x7fff, true));
+  return new Blob([view], { type: "audio/wav" });
 }
 /***************************************************************/
 // Play reply.wav and wait until it's done
